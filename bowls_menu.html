@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BYTE OVAL — Bowls & Healthy Menu 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f4ef;
+    --bg2: #f0ebe2;
+    --surface: #ffffff;
+    --card: #ffffff;
+    --card-hover: #fdfaf5;
+    --ink: #1a1510;
+    --ink2: #3d3428;
+    --muted: #9a8f82;
+    --muted2: #c4b8a8;
+    --terra: #c4622d;
+    --terra2: #e07848;
+    --terra-light: rgba(196,98,45,0.08);
+    --terra-border: rgba(196,98,45,0.18);
+    --sage: #5a7a5c;
+    --sage-light: rgba(90,122,92,0.08);
+    --amber: #d4a017;
+    --border: rgba(26,21,16,0.08);
+    --border2: rgba(26,21,16,0.14);
+    --shadow: 0 2px 20px rgba(26,21,16,0.06);
+    --shadow-hover: 0 8px 32px rgba(26,21,16,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* SUBTLE TEXTURE */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0; opacity: 1;
+  }
+
+  /* SCROLL PROGRESS */
+  #progress-bar {
+    position: fixed; top: 0; left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--terra), var(--amber), var(--sage));
+    width: 0%;
+    z-index: 300;
+    transition: width .1s linear;
+    border-radius: 0 2px 2px 0;
+  }
+
+  /* ─── LAYOUT ─────────────────────────────────────────── */
+  .layout {
+    display: flex;
+    min-height: 100vh;
+    position: relative; z-index: 1;
+  }
+
+  /* ─── SIDEBAR ─────────────────────────────────────────── */
+  .sidenav {
+    width: 260px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 2px 0 20px rgba(26,21,16,0.04);
+  }
+
+  .sidenav::-webkit-scrollbar { width: 3px; }
+  .sidenav::-webkit-scrollbar-thumb { background: var(--muted2); border-radius: 2px; }
+
+  /* LOGO */
+  .logo-wrap {
+    padding: 28px 22px 22px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .logo-wrap::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 100px; height: 100px;
+    background: radial-gradient(circle, rgba(196,98,45,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .logo-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--terra-light);
+    border: 1px solid var(--terra-border);
+    border-radius: 30px;
+    padding: 5px 12px 5px 7px;
+    margin-bottom: 14px;
+  }
+
+  .logo-icon {
+    width: 28px; height: 28px;
+    background: var(--terra);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+
+  .logo-pill-text {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--terra);
+  }
+
+  .logo-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1;
+    letter-spacing: -.01em;
+  }
+
+  .logo-name span { color: var(--terra); }
+
+  .logo-sub {
+    font-size: 10.5px;
+    color: var(--muted);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin-top: 5px;
+  }
+
+  .logo-sub strong { color: var(--amber); font-weight: 600; }
+
+  /* NAV */
+  .nav-label {
+    font-size: 9px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--muted2);
+    padding: 16px 22px 8px;
+    font-weight: 600;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 22px;
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 400;
+    color: var(--muted);
+    border-left: 3px solid transparent;
+    transition: all .18s ease;
+    user-select: none;
+    position: relative;
+  }
+
+  .nav-icon { font-size: 16px; flex-shrink: 0; }
+
+  .nav-text { flex: 1; line-height: 1.2; }
+  .nav-text small { display: block; font-size: 9.5px; color: var(--muted2); letter-spacing: .04em; margin-top: 1px; }
+
+  .nav-badge {
+    font-size: 9.5px;
+    font-weight: 600;
+    color: var(--muted2);
+    background: var(--bg);
+    padding: 1px 6px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+
+  .nav-item:hover {
+    color: var(--ink);
+    background: var(--bg);
+  }
+
+  .nav-item.active {
+    color: var(--terra);
+    border-left-color: var(--terra);
+    background: var(--terra-light);
+    font-weight: 500;
+  }
+
+  .nav-item.active .nav-badge {
+    background: rgba(196,98,45,0.1);
+    border-color: var(--terra-border);
+    color: var(--terra);
+  }
+
+  .nav-item.active .nav-text small { color: rgba(196,98,45,0.6); }
+
+  .sidenav-footer {
+    margin-top: auto;
+    padding: 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .edit-toggle {
+    width: 100%;
+    padding: 11px 14px;
+    background: transparent;
+    border: 1.5px solid var(--border2);
+    color: var(--ink2);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all .2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .edit-toggle:hover {
+    border-color: var(--terra);
+    color: var(--terra);
+    background: var(--terra-light);
+  }
+
+  .edit-toggle.active-edit {
+    background: var(--terra);
+    color: #fff;
+    border-color: var(--terra);
+  }
+
+  /* ─── MAIN ─────────────────────────────────────────────── */
+  .main {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: var(--bg);
+  }
+
+  /* ─── HERO ─────────────────────────────────────────────── */
+  .hero {
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 80% 20%, rgba(196,98,45,0.25) 0%, transparent 55%),
+      radial-gradient(ellipse at 10% 80%, rgba(90,122,92,0.2) 0%, transparent 50%),
+      linear-gradient(135deg, #1a1510 0%, #2d2318 60%, #1f1a12 100%);
+  }
+
+  .hero-pattern {
+    position: absolute; inset: 0;
+    opacity: .03;
+    background-image: repeating-linear-gradient(
+      45deg,
+      #fff 0px, #fff 1px,
+      transparent 1px, transparent 24px
+    );
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 52px 52px 44px;
+  }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .hero-tag {
+    font-size: 9.5px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.5);
+  }
+
+  .hero-tag.primary {
+    background: var(--terra);
+    border-color: var(--terra);
+    color: #fff;
+  }
+
+  .hero-tag.sage-tag {
+    border-color: rgba(90,122,92,0.5);
+    color: rgba(160,200,162,0.9);
+  }
+
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(38px, 5.5vw, 72px);
+    font-weight: 800;
+    color: #fff;
+    line-height: .92;
+    letter-spacing: -.02em;
+    margin-bottom: 18px;
+  }
+
+  .hero-title .line2 {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--terra2);
+    font-size: clamp(30px, 4vw, 58px);
+  }
+
+  .hero-desc {
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    max-width: 440px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 28px;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .hero-stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .hero-stat-label {
+    font-size: 9.5px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-top: 3px;
+  }
+
+  /* ─── SECTION ─────────────────────────────────────────── */
+  .menu-section {
+    padding: 52px 52px 0;
+    scroll-margin-top: 0;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+
+  .menu-section.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .section-icon-wrap {
+    width: 48px; height: 48px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    position: relative;
+  }
+
+  .section-icon-wrap.terra { background: var(--terra-light); border: 1px solid var(--terra-border); }
+  .section-icon-wrap.sage { background: var(--sage-light); border: 1px solid rgba(90,122,92,0.2); }
+  .section-icon-wrap.amber { background: rgba(212,160,23,0.08); border: 1px solid rgba(212,160,23,0.2); }
+  .section-icon-wrap.neutral { background: var(--bg2); border: 1px solid var(--border); }
+
+  .section-info { flex: 1; }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -.01em;
+    line-height: 1.1;
+  }
+
+  .section-subtitle {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: .06em;
+    margin-top: 3px;
+    text-transform: uppercase;
+  }
+
+  .section-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .section-count {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 10px;
+    background: var(--surface);
+  }
+
+  .section-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border2), transparent);
+    margin-bottom: 24px;
+  }
+
+  /* ─── ITEMS GRID ─────────────────────────────────────── */
+  .items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+    padding-bottom: 52px;
+  }
+
+  .menu-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    transition: all .2s ease;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  .menu-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 18px; right: 18px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--terra), var(--amber));
+    transform: scaleX(0);
+    transition: transform .25s ease;
+    border-radius: 2px;
+    transform-origin: left;
+  }
+
+  .menu-item:hover {
+    border-color: var(--terra-border);
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px);
+    background: var(--card-hover);
+  }
+
+  .menu-item:hover::after { transform: scaleX(1); }
+
+  .item-left { flex: 1; }
+
+  .item-name {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.4;
+    letter-spacing: -.005em;
+    display: block;
+  }
+
+  .item-right {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+
+  .rupee {
+    font-size: 11px;
+    color: var(--terra);
+    font-weight: 500;
+    margin-top: 1px;
+  }
+
+  .item-price {
+    font-family: 'Syne', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--terra);
+    letter-spacing: -.01em;
+    min-width: 32px;
+    text-align: right;
+    line-height: 1;
+  }
+
+  /* ─── CATEGORY DIVIDER ──────────────────────────────── */
+  .cat-divider {
+    margin: 0 52px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border2) 20%, var(--border2) 80%, transparent);
+  }
+
+  /* ─── EDIT MODE ───────────────────────────────────────── */
+  .edit-badge {
+    display: none;
+    position: fixed;
+    top: 16px; right: 20px;
+    background: var(--terra);
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    border-radius: 20px;
+    z-index: 999;
+    box-shadow: 0 4px 20px rgba(196,98,45,0.35);
+    animation: pulse-edit 2.5s ease infinite;
+  }
+
+  @keyframes pulse-edit {
+    0%,100% { box-shadow: 0 4px 20px rgba(196,98,45,0.35); }
+    50% { box-shadow: 0 4px 28px rgba(196,98,45,0.55); }
+  }
+
+  body.edit-mode .edit-badge { display: block; }
+
+  body.edit-mode .item-name[contenteditable="true"],
+  body.edit-mode .item-price[contenteditable="true"],
+  body.edit-mode .section-title[contenteditable="true"] {
+    outline: 1.5px dashed rgba(196,98,45,0.45);
+    border-radius: 4px;
+    cursor: text;
+    padding: 1px 4px;
+    margin: -1px -4px;
+  }
+
+  body.edit-mode .item-name[contenteditable="true"]:hover,
+  body.edit-mode .item-price[contenteditable="true"]:hover,
+  body.edit-mode .section-title[contenteditable="true"]:hover {
+    outline-color: var(--terra);
+    background: var(--terra-light);
+  }
+
+  body.edit-mode .item-name[contenteditable="true"]:focus,
+  body.edit-mode .item-price[contenteditable="true"]:focus,
+  body.edit-mode .section-title[contenteditable="true"]:focus {
+    outline: 2px solid var(--terra);
+    background: rgba(196,98,45,0.05);
+  }
+
+  /* ─── FOOTER ─────────────────────────────────────────── */
+  .footer {
+    background: var(--ink);
+    padding: 28px 52px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 52px;
+  }
+
+  .footer-left { display: flex; flex-direction: column; gap: 4px; }
+
+  .footer-brand {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -.01em;
+  }
+
+  .footer-brand span { color: var(--terra2); }
+
+  .footer-note {
+    font-size: 10.5px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: .08em;
+  }
+
+  .footer-right {
+    font-size: 11px;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    text-align: right;
+    line-height: 1.8;
+  }
+
+  /* ─── TOAST ───────────────────────────────────────────── */
+  .toast {
+    position: fixed;
+    bottom: 30px; right: 24px;
+    background: var(--sage);
+    color: #fff;
+    padding: 11px 22px;
+    border-radius: 24px;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    z-index: 999;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all .3s ease;
+    box-shadow: 0 4px 20px rgba(90,122,92,0.35);
+  }
+
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  /* ─── MOBILE BOTTOM NAV ───────────────────────────────── */
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(247,244,239,0.97);
+    backdrop-filter: blur(14px);
+    border-top: 1px solid var(--border);
+    padding: 8px 10px 12px;
+    overflow-x: auto;
+    gap: 4px;
+    z-index: 100;
+    scrollbar-width: none;
+    box-shadow: 0 -4px 20px rgba(26,21,16,0.08);
+  }
+
+  .mobile-nav::-webkit-scrollbar { display: none; }
+
+  .mobile-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 9.5px;
+    font-weight: 500;
+    color: var(--muted);
+    white-space: nowrap;
+    border: 1px solid transparent;
+    transition: all .18s;
+    flex-shrink: 0;
+  }
+
+  .mobile-nav-item .m-icon { font-size: 18px; }
+
+  .mobile-nav-item.active {
+    color: var(--terra);
+    border-color: var(--terra-border);
+    background: var(--terra-light);
+  }
+
+  /* ─── RESPONSIVE ─────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .sidenav { width: 210px; }
+    .hero-content { padding: 40px 32px 36px; }
+    .menu-section { padding: 40px 28px 0; }
+    .cat-divider { margin: 0 28px; }
+    .items-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  }
+
+  @media (max-width: 640px) {
+    .sidenav { display: none; }
+    .mobile-nav { display: flex; }
+    .hero-content { padding: 32px 20px 28px; }
+    .menu-section { padding: 32px 18px 0; }
+    .cat-divider { margin: 0 18px; }
+    .items-grid { grid-template-columns: 1fr; gap: 9px; }
+    .hero-stats { gap: 18px; }
+    .footer { padding: 24px 20px 100px; flex-direction: column; align-items: flex-start; }
+    .edit-badge { top: auto; bottom: 78px; right: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+<div class="edit-badge" id="editBadge">✏ Edit Mode — Tap any text to edit</div>
+<div class="toast" id="toast">✔ Changes saved</div>
+
+<div class="layout">
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <nav class="sidenav">
+    <div class="logo-wrap">
+      <div class="logo-pill">
+        <div class="logo-icon">🥗</div>
+        <span class="logo-pill-text">Healthy Eats</span>
+      </div>
+      <div class="logo-name">BYTE <span>OVAL</span></div>
+      <div class="logo-sub">Est. <strong>2026</strong> · Bowls & Wellness</div>
+    </div>
+
+    <div class="nav-label">Menu Categories</div>
+
+    <div class="nav-item active" data-target="breakfast" onclick="scrollToSection('breakfast')">
+      <span class="nav-icon">🌅</span>
+      <span class="nav-text">Power Breakfast
+        <small>Start strong · 10 items</small>
+      </span>
+      <span class="nav-badge">10</span>
+    </div>
+
+    <div class="nav-item" data-target="proteinbowls" onclick="scrollToSection('proteinbowls')">
+      <span class="nav-icon">🍱</span>
+      <span class="nav-text">Signature Protein Bowls
+        <small>High protein · 11 items</small>
+      </span>
+      <span class="nav-badge">11</span>
+    </div>
+
+    <div class="nav-item" data-target="indianmeals" onclick="scrollToSection('indianmeals')">
+      <span class="nav-icon">🍛</span>
+      <span class="nav-text">Healthy Indian Meals
+        <small>Desi goodness · 8 items</small>
+      </span>
+      <span class="nav-badge">8</span>
+    </div>
+
+    <div class="nav-item" data-target="wraps" onclick="scrollToSection('wraps')">
+      <span class="nav-icon">🌯</span>
+      <span class="nav-text">Wraps · Rolls · Burritos
+        <small>On the go · 9 items</small>
+      </span>
+      <span class="nav-badge">9</span>
+    </div>
+
+    <div class="nav-item" data-target="salads" onclick="scrollToSection('salads')">
+      <span class="nav-icon">🥗</span>
+      <span class="nav-text">Salads
+        <small>Fresh & clean · 7 items</small>
+      </span>
+      <span class="nav-badge">7</span>
+    </div>
+
+    <div class="nav-item" data-target="grilled" onclick="scrollToSection('grilled')">
+      <span class="nav-icon">🔥</span>
+      <span class="nav-text">Grilled &amp; High Protein
+        <small>Power meals · 7 items</small>
+      </span>
+      <span class="nav-badge">7</span>
+    </div>
+
+    <div class="nav-item" data-target="pasta" onclick="scrollToSection('pasta')">
+      <span class="nav-icon">🍝</span>
+      <span class="nav-text">Pasta
+        <small>Comfort bowls · 5 items</small>
+      </span>
+      <span class="nav-badge">5</span>
+    </div>
+
+    <div class="nav-item" data-target="desserts" onclick="scrollToSection('desserts')">
+      <span class="nav-icon">🍮</span>
+      <span class="nav-text">Healthy Desserts
+        <small>Guilt-free · 4 items</small>
+      </span>
+      <span class="nav-badge">4</span>
+    </div>
+
+    <div class="sidenav-footer">
+      <button class="edit-toggle" id="editBtn" onclick="toggleEdit()">
+        <span id="editIcon">✏</span>
+        <span id="editLabel">Enable Editing</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══ MAIN ═══ -->
+  <main class="main" id="mainScroll">
+
+    <!-- ──── HERO ──── -->
+    <div class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-pattern"></div>
+      <div class="hero-content">
+        <div class="hero-tags">
+          <span class="hero-tag primary">🥗 Bowls & Wellness Menu</span>
+          <span class="hero-tag sage-tag">🌿 Clean Eating</span>
+          <span class="hero-tag">Est. 2026</span>
+        </div>
+        <h1 class="hero-title">
+          Eat Clean,
+          <span class="line2">Feel Great.</span>
+        </h1>
+        <p class="hero-desc">Nutritious, wholesome bowls crafted for the health-conscious. Every ingredient chosen with care — because great food starts with great choices.</p>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-num">8</div>
+            <div class="hero-stat-label">Categories</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">61</div>
+            <div class="hero-stat-label">Menu Items</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">2026</div>
+            <div class="hero-stat-label">Est. Year</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ──── POWER BREAKFAST ──── -->
+    <section class="menu-section" id="breakfast">
+      <div class="section-header">
+        <div class="section-icon-wrap terra">🌅</div>
+        <div class="section-info">
+          <div class="section-title" contenteditable="false">Power Breakfast</div>
+          <div class="section-subtitle">Start your day right</div>
+        </div>
+        <div class="section-right">
+          <div class="section-count">10 items</div>
+        </div>
+      </div>
+      <div class="section-divider"></div>
+      <div class="items-grid">
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Protein Oats Bowl</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">149</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Peanut Butter Banana Bowl</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">169</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Greek Yogurt Fruit Bowl</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">189</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Avocado Toast with Eggs</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">229</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Millet Upma Power Bowl</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">149</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Scrambled Egg Multigrain Toast</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">179</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Pancake Protein Stack</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">219</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Veg Breakfast Combo</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">249</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Chicken Breakfast Combo</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">299</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Breakfast Combo (Egg + Toast + Smoothie)</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">279</span></div></div>
+      </div>
+    </section>
+
+    <div class="cat-divider"></div>
+
+    <!-- ──── SIGNATURE PROTEIN BOWLS ──── -->
+    <section class="menu-section" id="proteinbowls">
+      <div class="section-header">
+        <div class="section-icon-wrap sage">🍱</div>
+        <div class="section-info">
+          <div class="section-title" contenteditable="false">Signature Protein Bowls</div>
+          <div class="section-subtitle">High protein · Macro balanced</div>
+        </div>
+        <div class="section-right">
+          <div class="section-count">11 items</div>
+        </div>
+      </div>
+      <div class="section-divider"></div>
+      <div class="items-grid">
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Southwest Chicken Rice Bowl</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">289</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Quinoa Protein Chicken Bowl</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">319</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Paneer Mediterranean Bowl</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">279</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Korean Chicken Bowl</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">309</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Andhra Spice Chicken Bowl</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">299</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Tofu Teriyaki Bowl</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">269</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Baja Fish Brown Rice Bowl</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">389</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Prawns Fusion Protein Bowl</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">429</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Mushroom Barley Bowl</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">249</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Peri Peri Paneer Rice Bowl</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">269</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Quinoa Chicken Protein Bowl</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">319</span></div></div>
+      </div>
+    </section>
+
+    <div class="cat-divider"></div>
+
+    <!-- ──── HEALTHY INDIAN MEALS ──── -->
+    <section class="menu-section" id="indianmeals">
+      <div class="section-header">
+        <div class="section-icon-wrap amber">🍛</div>
+        <div class="section-info">
+          <div class="section-title" contenteditable="false">Healthy Indian Meals</div>
+          <div class="section-subtitle">Desi flavours · Clean ingredients</div>
+        </div>
+        <div class="section-right">
+          <div class="section-count">8 items</div>
+        </div>
+      </div>
+      <div class="section-divider"></div>
+      <div class="items-grid">
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Brown Rice Chicken Curry Meal</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">279</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Andhra Protein Meals</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">299</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Millet Khichdi Bowl</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">189</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Grilled Fish + Veggies</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">399</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Low-Calorie Veg Thali</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">249</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Paneer &amp; Veggie Meal Box</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">269</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Egg Curry Rice Bowl</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">229</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Chicken Curry Brown Rice Bowl</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">279</span></div></div>
+      </div>
+    </section>
+
+    <div class="cat-divider"></div>
+
+    <!-- ──── WRAPS ROLLS BURRITOS ──── -->
+    <section class="menu-section" id="wraps">
+      <div class="section-header">
+        <div class="section-icon-wrap terra">🌯</div>
+        <div class="section-info">
+          <div class="section-title" contenteditable="false">Wraps · Rolls · Burritos</div>
+          <div class="section-subtitle">On the go · Hand-held flavour</div>
+        </div>
+        <div class="section-right">
+          <div class="section-count">9 items</div>
+        </div>
+      </div>
+      <div class="section-divider"></div>
+      <div class="items-grid">
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Peri Peri Chicken Wrap</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">229</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Paneer Tikka Wrap</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">199</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">BBQ Chicken Roll</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">239</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Mexican Chicken Burrito</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">269</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Veg Hummus Wrap</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">189</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Smoked Paprika Burrito</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">249</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Chicken Caesar Wrap</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">219</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Korean Veg Wrap</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">199</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Smoked BBQ Chicken Roll</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">239</span></div></div>
+      </div>
+    </section>
+
+    <div class="cat-divider"></div>
+
+    <!-- ──── SALADS ──── -->
+    <section class="menu-section" id="salads">
+      <div class="section-header">
+        <div class="section-icon-wrap sage">🥗</div>
+        <div class="section-info">
+          <div class="section-title" contenteditable="false">Salads</div>
+          <div class="section-subtitle">Fresh · Fibre-rich · Energising</div>
+        </div>
+        <div class="section-right">
+          <div class="section-count">7 items</div>
+        </div>
+      </div>
+      <div class="section-divider"></div>
+      <div class="items-grid">
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Greek Chicken Salad</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">229</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Quinoa Veg Salad</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">199</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Sprouts &amp; Corn Salad</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">159</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Mediterranean Protein Salad</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">249</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Keto Green Bowl</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">269</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Chicken Caesar Salad</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">259</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Detox Veggie Salad</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">179</span></div></div>
+      </div>
+    </section>
+
+    <div class="cat-divider"></div>
+
+    <!-- ──── GRILLED & HIGH PROTEIN ──── -->
+    <section class="menu-section" id="grilled">
+      <div class="section-header">
+        <div class="section-icon-wrap terra">🔥</div>
+        <div class="section-info">
+          <div class="section-title" contenteditable="false">Grilled &amp; High Protein</div>
+          <div class="section-subtitle">Flame-cooked · Muscle fuel</div>
+        </div>
+        <div class="section-right">
+          <div class="section-count">7 items</div>
+        </div>
+      </div>
+      <div class="section-divider"></div>
+      <div class="items-grid">
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Tangy Smoked Chicken</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">329</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Grilled Pineapple BBQ Chicken</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">349</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Pan-Seared Paneer Steak</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">279</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Garlic Herb Fish Fillet</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">399</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Lemon Butter Chicken</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">339</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Garlic Grilled Broccoli</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">199</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Chicken Steak with Brown Rice</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">379</span></div></div>
+      </div>
+    </section>
+
+    <div class="cat-divider"></div>
+
+    <!-- ──── PASTA ──── -->
+    <section class="menu-section" id="pasta">
+      <div class="section-header">
+        <div class="section-icon-wrap amber">🍝</div>
+        <div class="section-info">
+          <div class="section-title" contenteditable="false">Pasta</div>
+          <div class="section-subtitle">Wholesome comfort bowls</div>
+        </div>
+        <div class="section-right">
+          <div class="section-count">5 items</div>
+        </div>
+      </div>
+      <div class="section-divider"></div>
+      <div class="items-grid">
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Creamy Chicken Pasta</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">269</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Creamy Veg Pasta</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">239</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Mac &amp; Cheese Chicken Bowl</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">289</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Mac &amp; Cheese Mushroom Bowl</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">259</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Healthy Alfredo Pasta</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">279</span></div></div>
+      </div>
+    </section>
+
+    <div class="cat-divider"></div>
+
+    <!-- ──── HEALTHY DESSERTS ──── -->
+    <section class="menu-section" id="desserts">
+      <div class="section-header">
+        <div class="section-icon-wrap neutral">🍮</div>
+        <div class="section-info">
+          <div class="section-title" contenteditable="false">Healthy Desserts</div>
+          <div class="section-subtitle">Guilt-free indulgence</div>
+        </div>
+        <div class="section-right">
+          <div class="section-count">4 items</div>
+        </div>
+      </div>
+      <div class="section-divider"></div>
+      <div class="items-grid">
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Protein Brownie</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">149</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Greek Yogurt Cheesecake</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">199</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Dates Energy Balls</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">109</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Sugar-Free Ice Cream</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">179</span></div></div>
+        <div class="menu-item"><div class="item-left"><span class="item-name" contenteditable="false">Peanut Butter Choco Cup</span></div><div class="item-right"><span class="rupee">₹</span><span class="item-price" contenteditable="false">149</span></div></div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-left">
+        <div class="footer-brand">BYTE <span>OVAL</span></div>
+        <div class="footer-note">Est. 2026 · All prices inclusive of taxes · Mumbai</div>
+      </div>
+      <div class="footer-right">
+        Clean Eating · Every Day<br>
+        🌿 Fresh · Wholesome · Nourishing
+      </div>
+    </footer>
+
+  </main>
+</div>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="mobile-nav" id="mobileNav">
+  <div class="mobile-nav-item active" data-target="breakfast" onclick="scrollToSection('breakfast')">
+    <span class="m-icon">🌅</span>Breakfast
+  </div>
+  <div class="mobile-nav-item" data-target="proteinbowls" onclick="scrollToSection('proteinbowls')">
+    <span class="m-icon">🍱</span>Bowls
+  </div>
+  <div class="mobile-nav-item" data-target="indianmeals" onclick="scrollToSection('indianmeals')">
+    <span class="m-icon">🍛</span>Indian
+  </div>
+  <div class="mobile-nav-item" data-target="wraps" onclick="scrollToSection('wraps')">
+    <span class="m-icon">🌯</span>Wraps
+  </div>
+  <div class="mobile-nav-item" data-target="salads" onclick="scrollToSection('salads')">
+    <span class="m-icon">🥗</span>Salads
+  </div>
+  <div class="mobile-nav-item" data-target="grilled" onclick="scrollToSection('grilled')">
+    <span class="m-icon">🔥</span>Grilled
+  </div>
+  <div class="mobile-nav-item" data-target="pasta" onclick="scrollToSection('pasta')">
+    <span class="m-icon">🍝</span>Pasta
+  </div>
+  <div class="mobile-nav-item" data-target="desserts" onclick="scrollToSection('desserts')">
+    <span class="m-icon">🍮</span>Desserts
+  </div>
+</nav>
+
+<script>
+  // ─── SCROLL PROGRESS ─────────────────────────────────────
+  const mainEl = document.getElementById('mainScroll');
+  const progressBar = document.getElementById('progress-bar');
+
+  mainEl.addEventListener('scroll', () => {
+    const total = mainEl.scrollHeight - mainEl.clientHeight;
+    progressBar.style.width = total > 0 ? (mainEl.scrollTop / total * 100) + '%' : '0%';
+  });
+
+  // ─── SCROLL SPY ──────────────────────────────────────────
+  const sections = document.querySelectorAll('.menu-section');
+  const navItems = document.querySelectorAll('.nav-item');
+  const mobileItems = document.querySelectorAll('.mobile-nav-item');
+
+  // Reveal first section immediately
+  sections[0]?.classList.add('visible');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        const id = entry.target.id;
+        navItems.forEach(n => n.classList.toggle('active', n.dataset.target === id));
+        mobileItems.forEach(n => n.classList.toggle('active', n.dataset.target === id));
+      }
+    });
+  }, {
+    root: mainEl,
+    threshold: 0.1,
+    rootMargin: '-60px 0px -60px 0px'
+  });
+
+  sections.forEach(s => observer.observe(s));
+
+  // ─── SMOOTH SCROLL ───────────────────────────────────────
+  function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // ─── EDIT MODE ───────────────────────────────────────────
+  let editMode = false;
+
+  function toggleEdit() {
+    editMode = !editMode;
+    const icon = document.getElementById('editIcon');
+    const label = document.getElementById('editLabel');
+    const btn = document.getElementById('editBtn');
+    const editables = document.querySelectorAll('.item-name, .item-price, .section-title');
+
+    if (editMode) {
+      document.body.classList.add('edit-mode');
+      icon.textContent = '✔';
+      label.textContent = 'Save Changes';
+      btn.classList.add('active-edit');
+      editables.forEach(el => el.setAttribute('contenteditable', 'true'));
+    } else {
+      document.body.classList.remove('edit-mode');
+      icon.textContent = '✏';
+      label.textContent = 'Enable Editing';
+      btn.classList.remove('active-edit');
+      editables.forEach(el => el.setAttribute('contenteditable', 'false'));
+      showToast('✔ Changes saved!');
+    }
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2500);
+  }
+
+  // Prevent Enter key in contenteditable
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.target.getAttribute('contenteditable') === 'true') {
+      e.preventDefault();
+      e.target.blur();
+    }
+    if (e.key === 'Escape' && editMode) toggleEdit();
+  });
+
+  // Select all on focus for prices
+  document.addEventListener('focus', e => {
+    if (e.target.classList.contains('item-price')) {
+      const range = document.createRange();
+      range.selectNodeContents(e.target);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+  }, true);
+</script>
+
+</body>
+</html>

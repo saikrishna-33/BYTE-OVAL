@@ -1,0 +1,1532 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BYTE OVAL | Egg-Based Restaurant App</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #171914;
+      --muted: #667064;
+      --line: #d9ddd2;
+      --paper: #fffdf6;
+      --panel: #f4f7ed;
+      --leaf: #2f7a4c;
+      --leaf-deep: #1d5535;
+      --yolk: #f2b632;
+      --tomato: #d84d3f;
+      --blue: #2f6f88;
+      --shadow: 0 20px 60px rgba(44, 54, 40, 0.14);
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 20px;
+      padding: 14px clamp(16px, 4vw, 48px);
+      background: rgba(255, 253, 246, 0.92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: max-content;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--ink);
+      box-shadow: inset 0 0 0 3px var(--yolk);
+    }
+
+    .brand-mark svg {
+      width: 25px;
+      height: 25px;
+      fill: none;
+      stroke: #fff9e9;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .brand-name {
+      display: grid;
+      gap: 1px;
+      letter-spacing: 0;
+    }
+
+    .brand-name strong {
+      font-size: 1.02rem;
+      line-height: 1;
+    }
+
+    .brand-name span {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 10px 12px;
+      border-radius: 999px;
+    }
+
+    .nav-links a:hover {
+      background: #edf1e7;
+      color: var(--ink);
+    }
+
+    .cart-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 42px;
+      padding: 0 15px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fffdf6;
+      font-weight: 800;
+    }
+
+    .cart-toggle svg,
+    .control-icon {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: 0 0 auto;
+    }
+
+    .cart-count {
+      display: inline-grid;
+      place-items: center;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 7px;
+      border-radius: 999px;
+      background: var(--yolk);
+      color: var(--ink);
+      font-size: 0.8rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(320px, 0.98fr);
+      gap: clamp(28px, 5vw, 76px);
+      align-items: center;
+      padding: clamp(28px, 6vw, 72px) clamp(16px, 5vw, 72px) clamp(24px, 5vw, 56px);
+      background:
+        linear-gradient(120deg, #fff9e9 0%, #f5f8ef 54%, #fffdf6 100%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-copy {
+      max-width: 690px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      color: var(--leaf-deep);
+      font-weight: 900;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 3px;
+      border-radius: 99px;
+      background: var(--tomato);
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 11ch;
+      font-size: clamp(3.2rem, 9vw, 7.6rem);
+      line-height: 0.88;
+      letter-spacing: 0;
+    }
+
+    .hero-copy p {
+      max-width: 56ch;
+      margin: 22px 0 0;
+      color: #4f5a4d;
+      font-size: clamp(1rem, 1.3vw, 1.18rem);
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .primary-btn,
+    .secondary-btn,
+    .icon-btn,
+    .add-btn,
+    .qty-btn,
+    .ghost-btn {
+      min-height: 42px;
+      border-radius: 8px;
+      font-weight: 850;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+
+    .primary-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 0 18px;
+      background: var(--leaf);
+      color: white;
+      box-shadow: 0 12px 28px rgba(47, 122, 76, 0.22);
+      text-decoration: none;
+    }
+
+    .secondary-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 0 18px;
+      background: #fffdf6;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      text-decoration: none;
+    }
+
+    .primary-btn:hover,
+    .secondary-btn:hover,
+    .add-btn:hover,
+    .icon-btn:hover,
+    .ghost-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 400px;
+      display: grid;
+      align-items: center;
+      justify-items: center;
+    }
+
+    .hero-plate {
+      width: min(100%, 520px);
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 45%, #fffef9 0 39%, #e8efe3 40% 43%, #2c3328 44% 45%, transparent 46%),
+        linear-gradient(135deg, #eaf0e4, #fffdf6);
+      box-shadow: var(--shadow);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    #plateCanvas {
+      width: 86%;
+      height: 86%;
+      display: block;
+    }
+
+    .hero-stat {
+      position: absolute;
+      right: 0;
+      bottom: 34px;
+      min-width: 174px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      background: #ffffff;
+      border: 1px solid var(--line);
+      box-shadow: 0 18px 38px rgba(48, 56, 42, 0.16);
+    }
+
+    .hero-stat strong {
+      display: block;
+      font-size: 1.65rem;
+      line-height: 1;
+    }
+
+    .hero-stat span {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .section {
+      padding: clamp(28px, 5vw, 54px) clamp(16px, 5vw, 72px);
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: end;
+      margin-bottom: 20px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: clamp(1.75rem, 3vw, 2.75rem);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .section-heading p {
+      margin: 0;
+      max-width: 54ch;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .feature {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 13px;
+      align-items: start;
+      padding: 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: #ffffff;
+    }
+
+    .feature-icon {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--ink);
+      background: #fff0c2;
+    }
+
+    .feature:nth-child(2) .feature-icon { background: #dcefe1; }
+    .feature:nth-child(3) .feature-icon { background: #f8d7d2; }
+
+    .feature h3 {
+      margin: 0 0 4px;
+      font-size: 1rem;
+    }
+
+    .feature p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 0.92rem;
+    }
+
+    .menu-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 350px;
+      gap: 22px;
+      align-items: start;
+      padding-top: 0;
+    }
+
+    .menu-main {
+      min-width: 0;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: minmax(180px, 1fr) auto auto;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .search-box,
+    .select-box {
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 13px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      color: var(--muted);
+    }
+
+    .search-box input,
+    .select-box select {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+      min-width: 0;
+    }
+
+    .select-box select {
+      appearance: none;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .category-strip {
+      display: flex;
+      gap: 9px;
+      overflow-x: auto;
+      padding: 3px 1px 14px;
+      scrollbar-width: thin;
+    }
+
+    .chip {
+      white-space: nowrap;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      color: var(--muted);
+      background: #fff;
+      border: 1px solid var(--line);
+      font-weight: 800;
+    }
+
+    .chip.active {
+      background: var(--ink);
+      color: #fffdf6;
+      border-color: var(--ink);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .menu-card {
+      position: relative;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      min-height: 232px;
+      padding: 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: #ffffff;
+      box-shadow: 0 10px 24px rgba(49, 55, 42, 0.06);
+      overflow: hidden;
+    }
+
+    .menu-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(140deg, rgba(242, 182, 50, 0.18), transparent 34%, rgba(47, 122, 76, 0.08));
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    .card-top,
+    .card-body,
+    .card-foot {
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: start;
+      min-height: 34px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 0 9px;
+      border-radius: 999px;
+      background: #edf3e8;
+      color: var(--leaf-deep);
+      font-size: 0.74rem;
+      font-weight: 900;
+    }
+
+    .badge.hot {
+      background: #ffe4df;
+      color: #9f2c22;
+    }
+
+    .badge.egg {
+      background: #fff0c2;
+      color: #7d5200;
+    }
+
+    .price {
+      font-weight: 950;
+      color: var(--ink);
+      font-size: 1.05rem;
+    }
+
+    .card-body h3 {
+      margin: 18px 0 8px;
+      font-size: 1.18rem;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    .card-body p {
+      min-height: 44px;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.48;
+      font-size: 0.92rem;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 26px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: rgba(255, 253, 246, 0.8);
+      border: 1px solid rgba(217, 221, 210, 0.9);
+      color: #536053;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .mini-visual {
+      width: 62px;
+      height: 42px;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 38% 48%, var(--yolk) 0 18%, transparent 19%),
+        radial-gradient(circle at 38% 48%, #fffdf6 0 37%, transparent 38%),
+        linear-gradient(90deg, #dcedd8, #ffefbf 48%, #f7d0ca);
+      border: 1px solid rgba(23, 25, 20, 0.08);
+    }
+
+    .add-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 13px;
+      background: var(--leaf);
+      color: #fff;
+    }
+
+    .add-btn.added {
+      background: var(--ink);
+    }
+
+    .empty-state {
+      display: none;
+      padding: 26px;
+      border: 1px dashed #b9c1b4;
+      border-radius: var(--radius);
+      color: var(--muted);
+      background: #fff;
+    }
+
+    .empty-state.show {
+      display: block;
+    }
+
+    .order-panel {
+      position: sticky;
+      top: 88px;
+      display: grid;
+      gap: 14px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: var(--shadow);
+      max-height: calc(100vh - 108px);
+      overflow: auto;
+    }
+
+    .order-panel h2 {
+      margin: 0;
+      font-size: 1.28rem;
+    }
+
+    .order-note {
+      margin: -8px 0 0;
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 0.9rem;
+    }
+
+    .cart-items {
+      display: grid;
+      gap: 10px;
+      min-height: 82px;
+    }
+
+    .cart-empty {
+      display: grid;
+      place-items: center;
+      min-height: 82px;
+      padding: 14px;
+      border-radius: var(--radius);
+      background: var(--panel);
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .cart-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 9px;
+      padding: 11px;
+      border-radius: var(--radius);
+      background: #f8faf4;
+      border: 1px solid #e4e8de;
+    }
+
+    .cart-row strong {
+      display: block;
+      font-size: 0.92rem;
+      line-height: 1.3;
+    }
+
+    .cart-row span {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .qty-control {
+      display: inline-grid;
+      grid-template-columns: 30px 28px 30px;
+      align-items: center;
+      justify-items: center;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .qty-btn {
+      width: 30px;
+      min-height: 30px;
+      background: transparent;
+      color: var(--ink);
+      border-radius: 0;
+    }
+
+    .qty-control span {
+      color: var(--ink);
+      font-weight: 900;
+      font-size: 0.82rem;
+    }
+
+    .bill {
+      display: grid;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+
+    .bill-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .bill-row.total {
+      color: var(--ink);
+      font-size: 1.18rem;
+      font-weight: 950;
+    }
+
+    .checkout {
+      display: grid;
+      gap: 10px;
+    }
+
+    .checkout textarea {
+      min-height: 72px;
+      resize: vertical;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 11px 12px;
+      outline: 0;
+      background: #fffdf6;
+    }
+
+    .ghost-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--ink);
+      color: #fffdf6;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%) translateY(120%);
+      z-index: 50;
+      max-width: min(92vw, 460px);
+      padding: 13px 16px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fffdf6;
+      box-shadow: var(--shadow);
+      font-weight: 800;
+      transition: transform 0.22s ease;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .visit-band {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(280px, 1.15fr);
+      gap: 20px;
+      align-items: stretch;
+      background: #171914;
+      color: #fffdf6;
+    }
+
+    .visit-copy h2 {
+      margin: 0 0 12px;
+      font-size: clamp(1.8rem, 3vw, 3rem);
+      line-height: 1.06;
+      letter-spacing: 0;
+    }
+
+    .visit-copy p {
+      margin: 0;
+      color: #c9d0c1;
+      line-height: 1.65;
+    }
+
+    .visit-form {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      align-content: start;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      color: #dbe2d2;
+      font-size: 0.78rem;
+      font-weight: 850;
+    }
+
+    .field input,
+    .field select {
+      min-height: 44px;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: var(--radius);
+      padding: 0 12px;
+      background: rgba(255,255,255,0.08);
+      color: #fffdf6;
+      outline: 0;
+    }
+
+    .field select option {
+      color: var(--ink);
+    }
+
+    .visit-form .primary-btn {
+      justify-content: center;
+      border: 0;
+      min-height: 46px;
+      grid-column: 1 / -1;
+      box-shadow: none;
+    }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 22px clamp(16px, 5vw, 72px);
+      border-top: 1px solid #2b3028;
+      background: #171914;
+      color: #c9d0c1;
+      font-size: 0.9rem;
+    }
+
+    footer strong {
+      color: #fffdf6;
+    }
+
+    @media (max-width: 1050px) {
+      .hero,
+      .menu-layout,
+      .visit-band {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy {
+        max-width: 760px;
+      }
+
+      .hero-visual {
+        min-height: 320px;
+      }
+
+      .hero-plate {
+        width: min(92vw, 420px);
+      }
+
+      .hero-stat {
+        right: clamp(0px, 9vw, 110px);
+      }
+
+      .order-panel {
+        position: static;
+        max-height: none;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .topbar {
+        grid-template-columns: 1fr auto;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .cart-toggle span:not(.cart-count) {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 28px;
+      }
+
+      h1 {
+        max-width: 9ch;
+      }
+
+      .feature-grid,
+      .menu-grid,
+      .controls,
+      .visit-form {
+        grid-template-columns: 1fr;
+      }
+
+      .section-heading {
+        display: grid;
+        gap: 10px;
+        align-items: start;
+      }
+
+      .hero-visual {
+        min-height: 260px;
+      }
+
+      .hero-stat {
+        left: 50%;
+        right: auto;
+        bottom: 0;
+        transform: translateX(-50%);
+      }
+
+      .menu-card {
+        min-height: 220px;
+      }
+    }
+
+    @media (max-width: 470px) {
+      .brand-name span {
+        display: none;
+      }
+
+      .hero-actions {
+        display: grid;
+      }
+
+      .primary-btn,
+      .secondary-btn {
+        justify-content: center;
+      }
+
+      .card-foot {
+        align-items: stretch;
+      }
+
+      .add-btn {
+        flex: 1;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="BYTE OVAL home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3.5c4.3 0 7.5 4.2 7.5 9.1 0 4.2-2.5 7.9-7.5 7.9s-7.5-3.7-7.5-7.9C4.5 7.7 7.7 3.5 12 3.5Z"></path>
+            <path d="M9.7 12.5c0-1.4 1.1-2.5 2.5-2.5s2.5 1.1 2.5 2.5-1.1 2.5-2.5 2.5-2.5-1.1-2.5-2.5Z"></path>
+          </svg>
+        </span>
+        <span class="brand-name">
+          <strong>BYTE OVAL</strong>
+          <span>Egg kitchen and protein cafe</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#menu">Menu</a>
+        <a href="#specials">Specials</a>
+        <a href="#visit">Visit</a>
+      </nav>
+      <button class="cart-toggle" type="button" data-scroll-cart aria-label="Open order summary">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.6 8.2a2 2 0 0 1-2 1.6H9.1a2 2 0 0 1-2-1.6L5.2 3H3"></path><path d="M9 21h.01"></path><path d="M18 21h.01"></path></svg>
+        <span>Order</span>
+        <span class="cart-count" data-cart-count>0</span>
+      </button>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow">Est. 2026 in Mumbai</div>
+          <h1 id="hero-title">BYTE OVAL</h1>
+          <p>Egg-first comfort food, clean bowls, wraps, salads, desserts, and high-protein plates made for breakfast people who refuse to stop at breakfast.</p>
+          <div class="hero-actions">
+            <a class="primary-btn" href="#menu">
+              <svg class="control-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h10"></path></svg>
+              Explore menu
+            </a>
+            <a class="secondary-btn" href="#visit">
+              <svg class="control-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"></path><path d="M16 2v4"></path><path d="M3 10h18"></path><path d="M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"></path></svg>
+              Book a table
+            </a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Illustration of BYTE OVAL egg bowl">
+          <div class="hero-plate">
+            <canvas id="plateCanvas" width="900" height="900"></canvas>
+          </div>
+          <div class="hero-stat">
+            <strong>86</strong>
+            <span>menu items from your shared menu</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="specials">
+        <div class="section-heading">
+          <h2>Built Around The Oval</h2>
+          <p>BYTE OVAL keeps eggs at the center, then layers in smart carbs, grilled proteins, greens, sauces, and desserts for every appetite.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true">
+              <svg class="control-icon" viewBox="0 0 24 24"><path d="M12 3.5c4.3 0 7.5 4.2 7.5 9.1 0 4.2-2.5 7.9-7.5 7.9s-7.5-3.7-7.5-7.9C4.5 7.7 7.7 3.5 12 3.5Z"></path></svg>
+            </span>
+            <div>
+              <h3>Egg-first signatures</h3>
+              <p>Breakfast plates, curry rice bowls, multigrain toast, and oval-inspired comfort food.</p>
+            </div>
+          </article>
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true">
+              <svg class="control-icon" viewBox="0 0 24 24"><path d="M20 10c0 5-3.5 9-8 9s-8-4-8-9c0-4 3.5-7 8-7s8 3 8 7Z"></path><path d="M9 11h6"></path><path d="M12 8v6"></path></svg>
+            </span>
+            <div>
+              <h3>Healthy and protein lanes</h3>
+              <p>Switch between nutrient-dense meals and muscle-friendly bowls without losing flavor.</p>
+            </div>
+          </article>
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true">
+              <svg class="control-icon" viewBox="0 0 24 24"><path d="M4 7h16"></path><path d="M7 7v10a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V7"></path><path d="M9 7V5a3 3 0 0 1 6 0v2"></path></svg>
+            </span>
+            <div>
+              <h3>Fast ordering</h3>
+              <p>Search, filter, add to cart, adjust quantities, and create a ready-to-place order.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section menu-layout" id="menu" aria-label="Menu and order builder">
+        <div class="menu-main">
+          <div class="section-heading">
+            <div>
+              <h2>Menu</h2>
+              <p data-result-count>Showing all dishes</p>
+            </div>
+          </div>
+          <div class="controls">
+            <label class="search-box" aria-label="Search menu">
+              <svg class="control-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.3-4.3"></path><circle cx="11" cy="11" r="7"></circle></svg>
+              <input id="searchInput" type="search" placeholder="Search eggs, bowls, wraps..." autocomplete="off">
+            </label>
+            <label class="select-box" aria-label="Filter by menu lane">
+              <svg class="control-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"></path><path d="M7 12h10"></path><path d="M10 18h4"></path></svg>
+              <select id="laneFilter">
+                <option value="all">All lanes</option>
+                <option value="Healthy">Healthy</option>
+                <option value="Protein">Protein</option>
+                <option value="Egg">Egg specials</option>
+              </select>
+            </label>
+            <label class="select-box" aria-label="Sort menu">
+              <svg class="control-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10"></path><path d="M7 12h7"></path><path d="M7 17h4"></path></svg>
+              <select id="sortFilter">
+                <option value="featured">Featured</option>
+                <option value="priceLow">Price low to high</option>
+                <option value="priceHigh">Price high to low</option>
+                <option value="name">A to Z</option>
+              </select>
+            </label>
+          </div>
+          <div class="category-strip" data-categories aria-label="Categories"></div>
+          <div class="empty-state" data-empty>No dishes match those filters.</div>
+          <div class="menu-grid" data-menu-grid></div>
+        </div>
+
+        <aside class="order-panel" data-cart-panel aria-label="Order summary">
+          <h2>Your Oval Order</h2>
+          <p class="order-note">Add dishes and tune the quantity before checkout.</p>
+          <div class="cart-items" data-cart-items>
+            <div class="cart-empty">Your cart is ready for something yolky.</div>
+          </div>
+          <div class="bill" aria-live="polite">
+            <div class="bill-row"><span>Subtotal</span><strong data-subtotal>&#8377;0</strong></div>
+            <div class="bill-row"><span>GST 5%</span><strong data-tax>&#8377;0</strong></div>
+            <div class="bill-row total"><span>Total</span><strong data-total>&#8377;0</strong></div>
+          </div>
+          <div class="checkout">
+            <textarea id="orderNotes" placeholder="Add spice level, no onion, extra egg..."></textarea>
+            <button class="ghost-btn" type="button" data-checkout>
+              <svg class="control-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+              Place order
+            </button>
+          </div>
+        </aside>
+      </section>
+
+      <section class="section visit-band" id="visit">
+        <div class="visit-copy">
+          <h2>Pull Up For Breakfast, Stay For Protein.</h2>
+          <p>BYTE OVAL is set up for morning regulars, lunch rushes, post-workout dinners, and late dessert cravings. Mumbai, est. 2026.</p>
+        </div>
+        <form class="visit-form" data-reservation>
+          <div class="field">
+            <label for="guestName">Name</label>
+            <input id="guestName" name="guestName" type="text" placeholder="Your name" required>
+          </div>
+          <div class="field">
+            <label for="guestCount">Guests</label>
+            <select id="guestCount" name="guestCount">
+              <option>2 guests</option>
+              <option>3 guests</option>
+              <option>4 guests</option>
+              <option>5 guests</option>
+              <option>6+ guests</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="visitDate">Date</label>
+            <input id="visitDate" name="visitDate" type="date" required>
+          </div>
+          <div class="field">
+            <label for="visitTime">Time</label>
+            <input id="visitTime" name="visitTime" type="time" required>
+          </div>
+          <button class="primary-btn" type="submit">
+            <svg class="control-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"></path><path d="M16 2v4"></path><path d="M3 10h18"></path><path d="M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"></path></svg>
+            Request table
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <span><strong>BYTE OVAL</strong> | Egg kitchen and protein cafe</span>
+      <span>Fresh | Nourishing | Crafted with intent</span>
+    </footer>
+  </div>
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+
+  <script>
+    const menuData = [
+      { lane: "Healthy", category: "Power Breakfast", name: "Protein Oats Bowl", price: 149 },
+      { lane: "Healthy", category: "Power Breakfast", name: "Peanut Butter Banana Bowl", price: 119 },
+      { lane: "Healthy", category: "Power Breakfast", name: "Berry Yogurt Fruit Bowl", price: 189 },
+      { lane: "Healthy", category: "Power Breakfast", name: "Avocado Toast with Eggs", price: 229, egg: true },
+      { lane: "Healthy", category: "Power Breakfast", name: "Millet Upma Bowl", price: 149 },
+      { lane: "Healthy", category: "Power Breakfast", name: "Scrambled Egg Multigrain Toast", price: 179, egg: true },
+      { lane: "Healthy", category: "Power Breakfast", name: "Pancake Protein Stack", price: 219 },
+      { lane: "Healthy", category: "Power Breakfast", name: "Veg Breakfast Combo", price: 229 },
+      { lane: "Healthy", category: "Power Breakfast", name: "Protein Pancake Stack", price: 219 },
+      { lane: "Healthy", category: "Power Breakfast", name: "Chicken Breakfast Combo", price: 299 },
+      { lane: "Healthy", category: "Power Breakfast", name: "Breakfast Combo (Egg + Toast + Smoothie)", price: 279, egg: true },
+      { lane: "Healthy", category: "Healthy Indian Meals", name: "Brown Rice Chicken Curry Meal", price: 279 },
+      { lane: "Healthy", category: "Healthy Indian Meals", name: "Andhra Protein Meals", price: 299 },
+      { lane: "Healthy", category: "Healthy Indian Meals", name: "Millet Khichdi Bowl", price: 189 },
+      { lane: "Healthy", category: "Healthy Indian Meals", name: "Grilled Fish + Veggies", price: 399 },
+      { lane: "Healthy", category: "Healthy Indian Meals", name: "Zero Calorie Veg Thali", price: 299 },
+      { lane: "Healthy", category: "Healthy Indian Meals", name: "Low Cal Veg Thali", price: 249 },
+      { lane: "Healthy", category: "Healthy Indian Meals", name: "Egg Curry Rice Bowl", price: 229, egg: true },
+      { lane: "Healthy", category: "Wraps, Rolls, Burritos", name: "Peri Peri Chicken Wrap", price: 229 },
+      { lane: "Healthy", category: "Wraps, Rolls, Burritos", name: "Paneer Tikka Wrap", price: 199 },
+      { lane: "Healthy", category: "Wraps, Rolls, Burritos", name: "BBQ Chicken Roll", price: 239 },
+      { lane: "Healthy", category: "Wraps, Rolls, Burritos", name: "Mexican Chicken Burrito", price: 269 },
+      { lane: "Healthy", category: "Wraps, Rolls, Burritos", name: "Smoked Paprika Burrito", price: 249 },
+      { lane: "Healthy", category: "Wraps, Rolls, Burritos", name: "Chicken Caesar Wrap", price: 219 },
+      { lane: "Healthy", category: "Wraps, Rolls, Burritos", name: "Korean Veg Wrap", price: 199 },
+      { lane: "Healthy", category: "Wraps, Rolls, Burritos", name: "Veg Hummus Wrap", price: 189 },
+      { lane: "Healthy", category: "Wraps, Rolls, Burritos", name: "Paneer & Veggie Meal Box", price: 269 },
+      { lane: "Healthy", category: "Salads", name: "Greek Chicken Salad", price: 229 },
+      { lane: "Healthy", category: "Salads", name: "Quinoa Veg Salad", price: 199 },
+      { lane: "Healthy", category: "Salads", name: "Keto Green Bowl", price: 269 },
+      { lane: "Healthy", category: "Salads", name: "Sprouts & Corn Salad", price: 159 },
+      { lane: "Healthy", category: "Salads", name: "Mediterranean Protein Salad", price: 249 },
+      { lane: "Healthy", category: "Salads", name: "Chicken Caesar Salad", price: 259 },
+      { lane: "Healthy", category: "Salads", name: "Detox Veggie Salad", price: 179 },
+      { lane: "Healthy", category: "Pasta", name: "Creamy Chicken Pasta", price: 269 },
+      { lane: "Healthy", category: "Pasta", name: "Creamy Veg Pasta", price: 239 },
+      { lane: "Healthy", category: "Pasta", name: "Mac & Cheese Chicken Bowl", price: 289 },
+      { lane: "Healthy", category: "Pasta", name: "Mac & Cheese Mushroom Bowl", price: 239 },
+      { lane: "Healthy", category: "Pasta", name: "Healthy Alfreda Pasta", price: 199 },
+      { lane: "Healthy", category: "Healthy Desserts", name: "Protein Brownie", price: 149 },
+      { lane: "Healthy", category: "Healthy Desserts", name: "Greek Yogurt Cheesecake", price: 199 },
+      { lane: "Healthy", category: "Healthy Desserts", name: "Dates Energy Balls", price: 109 },
+      { lane: "Healthy", category: "Healthy Desserts", name: "Sugar Free Ice Cream", price: 179 },
+      { lane: "Healthy", category: "Healthy Desserts", name: "Peanut Butter Choco Cup", price: 149 },
+      { lane: "Protein", category: "Signature Protein Bowls", name: "Southwest Chicken Rice Bowl", price: 289 },
+      { lane: "Protein", category: "Signature Protein Bowls", name: "Quinoa Protein Bowl", price: 319 },
+      { lane: "Protein", category: "Signature Protein Bowls", name: "Paneer Mediterranean Bowl", price: 279 },
+      { lane: "Protein", category: "Signature Protein Bowls", name: "Korean Chicken Bowl", price: 309 },
+      { lane: "Protein", category: "Signature Protein Bowls", name: "Andhra Spice Chicken Bowl", price: 299 },
+      { lane: "Protein", category: "Signature Protein Bowls", name: "Tofu Teriyaki Bowl", price: 269 },
+      { lane: "Protein", category: "Signature Protein Bowls", name: "Baja Fish Brown Rice Bowl", price: 389 },
+      { lane: "Protein", category: "Signature Protein Bowls", name: "Proteins Fusion Protein Bowl", price: 329 },
+      { lane: "Protein", category: "Signature Protein Bowls", name: "Mushroom Barley Bowl", price: 249 },
+      { lane: "Protein", category: "Signature Protein Bowls", name: "Peri Peri Paneer Rice Bowl", price: 269 },
+      { lane: "Protein", category: "Grilled & High Protein", name: "Tangy Smoked Chicken", price: 329 },
+      { lane: "Protein", category: "Grilled & High Protein", name: "Grilled Pineapple BBQ Chicken", price: 349 },
+      { lane: "Protein", category: "Grilled & High Protein", name: "Pan Seared Paneer Steak", price: 279 },
+      { lane: "Protein", category: "Grilled & High Protein", name: "Garlic Herb Fish Fillet", price: 399 },
+      { lane: "Protein", category: "Grilled & High Protein", name: "Lemon Butter Chicken", price: 339 },
+      { lane: "Protein", category: "Grilled & High Protein", name: "Garlic Grilled Broccoli", price: 199 },
+      { lane: "Protein", category: "Grilled & High Protein", name: "Chicken Steak with Brown Rice", price: 379 },
+      { lane: "Protein", category: "Grilled & High Protein", name: "Smoked BBQ Chicken", price: 329 },
+      { lane: "Protein", category: "Protein Bowls", name: "Lemongrass Chicken Bowl", price: 289 },
+      { lane: "Protein", category: "Protein Bowls", name: "Cowboy Chicken Protein Bowl", price: 319 },
+      { lane: "Protein", category: "Protein Bowls", name: "Sriracha Chicken Protein Bowl", price: 299 },
+      { lane: "Protein", category: "Protein Bowls", name: "Korean Chicken Bowl", price: 309 },
+      { lane: "Protein", category: "Protein Bowls", name: "Andhra Spice Chicken Bowl", price: 299 },
+      { lane: "Protein", category: "Protein Bowls", name: "Tofu Teriyaki Bowl", price: 269 },
+      { lane: "Protein", category: "Indian Healthy Meals", name: "Chicken Curry Brown Rice Bowl", price: 279 },
+      { lane: "Protein", category: "Indian Healthy Meals", name: "Millet Khichdi Bowl", price: 189 },
+      { lane: "Protein", category: "Indian Healthy Meals", name: "Low Cal Veg Thali", price: 249 },
+      { lane: "Protein", category: "Indian Healthy Meals", name: "Andhra Protein Meals", price: 299 },
+      { lane: "Protein", category: "Indian Healthy Meals", name: "Egg Curry Rice Bowl", price: 229, egg: true },
+      { lane: "Protein", category: "Wraps, Rolls, Burritos", name: "Peri Peri Chicken Wrap", price: 229 },
+      { lane: "Protein", category: "Wraps, Rolls, Burritos", name: "Paneer Tikka Wrap", price: 199 },
+      { lane: "Protein", category: "Wraps, Rolls, Burritos", name: "Mexican Chicken Burrito", price: 269 },
+      { lane: "Protein", category: "Wraps, Rolls, Burritos", name: "Smoked Paprika Burrito", price: 249 },
+      { lane: "Protein", category: "Wraps, Rolls, Burritos", name: "Veg Hummus Wrap", price: 189 },
+      { lane: "Protein", category: "Protein Salads", name: "Greek Chicken Salad", price: 229 },
+      { lane: "Protein", category: "Protein Salads", name: "Quinoa Veg Salad", price: 199 },
+      { lane: "Protein", category: "Protein Salads", name: "Keto Green Bowl", price: 269 },
+      { lane: "Protein", category: "Protein Salads", name: "Mediterranean Protein Salad", price: 249 },
+      { lane: "Protein", category: "Protein Pasta", name: "Creamy Chicken Pasta", price: 269 },
+      { lane: "Protein", category: "Protein Pasta", name: "Creamy Veg Pasta", price: 239 },
+      { lane: "Protein", category: "Healthy Desserts", name: "Protein Brownie", price: 149 },
+      { lane: "Protein", category: "Healthy Desserts", name: "Greek Yogurt Cheesecake", price: 199 }
+    ].map((item, index) => ({ ...item, id: `${item.lane}-${item.category}-${item.name}-${index}` }));
+
+    const state = {
+      category: "All",
+      lane: "all",
+      sort: "featured",
+      query: "",
+      cart: new Map()
+    };
+
+    const grid = document.querySelector("[data-menu-grid]");
+    const categoriesEl = document.querySelector("[data-categories]");
+    const emptyEl = document.querySelector("[data-empty]");
+    const resultCountEl = document.querySelector("[data-result-count]");
+    const cartItemsEl = document.querySelector("[data-cart-items]");
+    const cartCountEl = document.querySelector("[data-cart-count]");
+    const subtotalEl = document.querySelector("[data-subtotal]");
+    const taxEl = document.querySelector("[data-tax]");
+    const totalEl = document.querySelector("[data-total]");
+    const toastEl = document.querySelector("[data-toast]");
+
+    const descriptions = {
+      "Power Breakfast": "Morning fuel with oats, toast, fruit, eggs, and clean carbs.",
+      "Healthy Indian Meals": "Comforting Indian plates with lighter grains and balanced portions.",
+      "Wraps, Rolls, Burritos": "Handheld meals packed with sauces, crunch, and protein.",
+      "Salads": "Fresh greens, grains, and dressings built for a lighter bite.",
+      "Pasta": "Creamy bowls with a BYTE OVAL healthy twist.",
+      "Healthy Desserts": "Sweet endings with protein, yogurt, dates, and lower-sugar choices.",
+      "Signature Protein Bowls": "Loaded bowls for big hunger and workout days.",
+      "Grilled & High Protein": "Grilled mains with bold seasoning and clean sides.",
+      "Protein Bowls": "High-protein rice and grain bowls with global sauces.",
+      "Indian Healthy Meals": "Indian comfort meals tuned for protein and balance.",
+      "Protein Salads": "Protein-led salads with texture and bright dressings.",
+      "Protein Pasta": "Creamy pasta in a protein-friendly lane."
+    };
+
+    const formatMoney = (value) => `&#8377;${value.toLocaleString("en-IN")}`;
+
+    function isEggItem(item) {
+      return item.egg || /egg|scrambled/i.test(item.name);
+    }
+
+    function drawPlate() {
+      const canvas = document.getElementById("plateCanvas");
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+
+      ctx.clearRect(0, 0, w, h);
+      const bg = ctx.createRadialGradient(w * 0.5, h * 0.5, 40, w * 0.5, h * 0.5, w * 0.48);
+      bg.addColorStop(0, "#fff8df");
+      bg.addColorStop(1, "#f2ead6");
+      ctx.fillStyle = bg;
+      ctx.beginPath();
+      ctx.ellipse(w * 0.5, h * 0.5, w * 0.43, h * 0.36, -0.08, 0, Math.PI * 2);
+      ctx.fill();
+
+      const drawOval = (x, y, rx, ry, color, rot = 0) => {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+        ctx.fillStyle = color;
+        ctx.fill();
+        ctx.restore();
+      };
+
+      for (let i = 0; i < 18; i++) {
+        const angle = (i / 18) * Math.PI * 2;
+        const x = w * 0.5 + Math.cos(angle) * w * 0.28;
+        const y = h * 0.52 + Math.sin(angle) * h * 0.2;
+        drawOval(x, y, 34, 15, i % 2 ? "#2f7a4c" : "#6aac6f", angle);
+      }
+
+      for (let i = 0; i < 14; i++) {
+        const angle = (i / 14) * Math.PI * 2 + 0.2;
+        const x = w * 0.5 + Math.cos(angle) * w * 0.22;
+        const y = h * 0.51 + Math.sin(angle) * h * 0.16;
+        drawOval(x, y, 18, 12, i % 2 ? "#d84d3f" : "#f2844d", angle);
+      }
+
+      ctx.fillStyle = "#704b2a";
+      for (let i = 0; i < 18; i++) {
+        const x = w * (0.27 + Math.random() * 0.46);
+        const y = h * (0.34 + Math.random() * 0.33);
+        drawOval(x, y, 12, 6, "#8b623c", Math.random() * Math.PI);
+      }
+
+      const eggs = [
+        [w * 0.39, h * 0.45, -0.24],
+        [w * 0.58, h * 0.53, 0.18]
+      ];
+      eggs.forEach(([x, y, rot], idx) => {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.shadowColor = "rgba(35, 38, 30, 0.18)";
+        ctx.shadowBlur = 18;
+        ctx.shadowOffsetY = 10;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 118, 86, 0, 0, Math.PI * 2);
+        ctx.fillStyle = "#fffdf6";
+        ctx.fill();
+        ctx.shadowColor = "transparent";
+        const yolk = ctx.createRadialGradient(-8, -10, 6, 0, 0, 42);
+        yolk.addColorStop(0, "#ffe17a");
+        yolk.addColorStop(1, idx ? "#f2a820" : "#f2b632");
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 43, 38, 0, 0, Math.PI * 2);
+        ctx.fillStyle = yolk;
+        ctx.fill();
+        ctx.restore();
+      });
+
+      ctx.strokeStyle = "rgba(23,25,20,0.16)";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.ellipse(w * 0.5, h * 0.5, w * 0.43, h * 0.36, -0.08, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    function buildCategories() {
+      const categories = ["All", ...Array.from(new Set(menuData.map(item => item.category)))];
+      categoriesEl.innerHTML = categories.map(category => `
+        <button class="chip ${state.category === category ? "active" : ""}" type="button" data-category="${category}">
+          ${category}
+        </button>
+      `).join("");
+    }
+
+    function filteredMenu() {
+      let items = menuData.filter(item => {
+        const matchesQuery = `${item.name} ${item.category} ${item.lane}`.toLowerCase().includes(state.query.toLowerCase());
+        const matchesCategory = state.category === "All" || item.category === state.category;
+        const matchesLane = state.lane === "all" || item.lane === state.lane || (state.lane === "Egg" && isEggItem(item));
+        return matchesQuery && matchesCategory && matchesLane;
+      });
+
+      if (state.sort === "priceLow") items = [...items].sort((a, b) => a.price - b.price);
+      if (state.sort === "priceHigh") items = [...items].sort((a, b) => b.price - a.price);
+      if (state.sort === "name") items = [...items].sort((a, b) => a.name.localeCompare(b.name));
+      if (state.sort === "featured") {
+        items = [...items].sort((a, b) => Number(isEggItem(b)) - Number(isEggItem(a)) || a.lane.localeCompare(b.lane));
+      }
+      return items;
+    }
+
+    function renderMenu() {
+      const items = filteredMenu();
+      const total = menuData.length;
+      resultCountEl.textContent = items.length === total ? "Showing all dishes" : `Showing ${items.length} of ${total} dishes`;
+      emptyEl.classList.toggle("show", items.length === 0);
+      grid.innerHTML = items.map(item => {
+        const inCart = state.cart.has(item.id);
+        const egg = isEggItem(item);
+        const badgeClass = egg ? "egg" : item.lane === "Protein" ? "hot" : "";
+        const badge = egg ? "Egg special" : item.lane;
+        return `
+          <article class="menu-card">
+            <div class="card-top">
+              <span class="badge ${badgeClass}">${badge}</span>
+              <span class="price">${formatMoney(item.price)}</span>
+            </div>
+            <div class="card-body">
+              <h3>${item.name}</h3>
+              <p>${descriptions[item.category] || "Fresh BYTE OVAL plate from your shared restaurant menu."}</p>
+              <div class="meta-row">
+                <span class="meta">${item.category}</span>
+                <span class="meta">${item.lane}</span>
+              </div>
+            </div>
+            <div class="card-foot">
+              <span class="mini-visual" aria-hidden="true"></span>
+              <button class="add-btn ${inCart ? "added" : ""}" type="button" data-add="${item.id}">
+                <svg class="control-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+                ${inCart ? "Added" : "Add"}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+      renderCart();
+    }
+
+    function renderCart() {
+      const entries = Array.from(state.cart.values());
+      const itemCount = entries.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = entries.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const tax = Math.round(subtotal * 0.05);
+      const total = subtotal + tax;
+
+      cartCountEl.textContent = itemCount;
+      subtotalEl.innerHTML = formatMoney(subtotal);
+      taxEl.innerHTML = formatMoney(tax);
+      totalEl.innerHTML = formatMoney(total);
+
+      if (!entries.length) {
+        cartItemsEl.innerHTML = `<div class="cart-empty">Your cart is ready for something yolky.</div>`;
+        return;
+      }
+
+      cartItemsEl.innerHTML = entries.map(item => `
+        <div class="cart-row">
+          <div>
+            <strong>${item.name}</strong>
+            <span>${formatMoney(item.price)} each</span>
+          </div>
+          <div class="qty-control" aria-label="Quantity for ${item.name}">
+            <button class="qty-btn" type="button" data-dec="${item.id}" aria-label="Decrease ${item.name}">-</button>
+            <span>${item.qty}</span>
+            <button class="qty-btn" type="button" data-inc="${item.id}" aria-label="Increase ${item.name}">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      window.clearTimeout(showToast.timer);
+      showToast.timer = window.setTimeout(() => toastEl.classList.remove("show"), 2400);
+    }
+
+    function addItem(id) {
+      const item = menuData.find(dish => dish.id === id);
+      const existing = state.cart.get(id);
+      state.cart.set(id, { ...item, qty: existing ? existing.qty + 1 : 1 });
+      renderMenu();
+      showToast(`${item.name} added`);
+    }
+
+    function updateQty(id, delta) {
+      const existing = state.cart.get(id);
+      if (!existing) return;
+      const qty = existing.qty + delta;
+      if (qty <= 0) state.cart.delete(id);
+      else state.cart.set(id, { ...existing, qty });
+      renderMenu();
+    }
+
+    categoriesEl.addEventListener("click", event => {
+      const button = event.target.closest("[data-category]");
+      if (!button) return;
+      state.category = button.dataset.category;
+      buildCategories();
+      renderMenu();
+    });
+
+    grid.addEventListener("click", event => {
+      const button = event.target.closest("[data-add]");
+      if (button) addItem(button.dataset.add);
+    });
+
+    cartItemsEl.addEventListener("click", event => {
+      const inc = event.target.closest("[data-inc]");
+      const dec = event.target.closest("[data-dec]");
+      if (inc) updateQty(inc.dataset.inc, 1);
+      if (dec) updateQty(dec.dataset.dec, -1);
+    });
+
+    document.getElementById("searchInput").addEventListener("input", event => {
+      state.query = event.target.value.trim();
+      renderMenu();
+    });
+
+    document.getElementById("laneFilter").addEventListener("change", event => {
+      state.lane = event.target.value;
+      renderMenu();
+    });
+
+    document.getElementById("sortFilter").addEventListener("change", event => {
+      state.sort = event.target.value;
+      renderMenu();
+    });
+
+    document.querySelector("[data-scroll-cart]").addEventListener("click", () => {
+      document.querySelector("[data-cart-panel]").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    document.querySelector("[data-checkout]").addEventListener("click", () => {
+      if (!state.cart.size) {
+        showToast("Add at least one dish before checkout");
+        return;
+      }
+      const count = Array.from(state.cart.values()).reduce((sum, item) => sum + item.qty, 0);
+      showToast(`Order request ready with ${count} item${count === 1 ? "" : "s"}`);
+    });
+
+    document.querySelector("[data-reservation]").addEventListener("submit", event => {
+      event.preventDefault();
+      const form = new FormData(event.currentTarget);
+      const name = form.get("guestName") || "Guest";
+      showToast(`Table request saved for ${name}`);
+      event.currentTarget.reset();
+    });
+
+    drawPlate();
+    buildCategories();
+    renderMenu();
+  </script>
+</body>
+</html>

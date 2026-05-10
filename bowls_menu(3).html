@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BYTE OVAL — Menu 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Syne:wght@400;700;800&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080b0e;
+    --surface: #0f1318;
+    --card: #141a20;
+    --card-hover: #1a2229;
+    --emerald: #2ecc8f;
+    --emerald2: #25a872;
+    --gold: #f5c842;
+    --copper: #e07b39;
+    --white: #eef2f0;
+    --soft: #b8c4be;
+    --muted: #627068;
+    --border: rgba(46,204,143,0.12);
+    --border-strong: rgba(46,204,143,0.25);
+    --highlight: rgba(46,204,143,0.07);
+    --glow: rgba(46,204,143,0.15);
+    --edit-glow: rgba(245,200,66,0.3);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Space Grotesk', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* GRAIN OVERLAY */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0; opacity: 0.55;
+  }
+
+  /* AMBIENT BG GLOW */
+  body::after {
+    content: '';
+    position: fixed;
+    top: -200px; left: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(46,204,143,0.06) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+
+  /* ── LAYOUT ── */
+  .layout {
+    display: flex;
+    min-height: 100vh;
+    position: relative; z-index: 1;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidenav {
+    width: 240px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    background: linear-gradient(180deg, #0b0f13 0%, #070a0d 100%);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 28px;
+  }
+  .sidenav::-webkit-scrollbar { width: 2px; }
+  .sidenav::-webkit-scrollbar-thumb { background: var(--emerald); border-radius: 2px; }
+
+  /* LOGO */
+  .logo-wrap {
+    padding: 30px 20px 24px;
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .logo-emblem {
+    width: 76px; height: 76px;
+    border: 2px solid var(--emerald);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 12px;
+    position: relative;
+    background: radial-gradient(circle, rgba(46,204,143,0.1) 0%, transparent 70%);
+    box-shadow: 0 0 24px rgba(46,204,143,0.15), inset 0 0 20px rgba(46,204,143,0.05);
+  }
+  .logo-emblem::before {
+    content: '';
+    position: absolute; inset: 5px;
+    border: 1px solid rgba(46,204,143,0.2);
+    border-radius: 50%;
+  }
+  .logo-letter {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--emerald);
+    line-height: 1;
+  }
+
+  .logo-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: .22em;
+    color: var(--white);
+    text-transform: uppercase;
+  }
+  .logo-sub {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    margin-top: 5px;
+  }
+  .logo-year {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 10px;
+    letter-spacing: .15em;
+    color: var(--emerald);
+    border: 1px solid var(--border-strong);
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: var(--highlight);
+  }
+
+  /* NAV */
+  .nav-section-label {
+    font-size: 9px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 20px 18px 6px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 18px;
+    cursor: pointer;
+    font-size: 12.5px;
+    color: var(--soft);
+    border-left: 2px solid transparent;
+    transition: all .2s ease;
+    user-select: none;
+    position: relative;
+  }
+  .nav-item .ni { font-size: 15px; flex-shrink: 0; }
+  .nav-item:hover { color: var(--white); background: rgba(255,255,255,.03); }
+  .nav-item.active {
+    color: var(--emerald);
+    border-left-color: var(--emerald);
+    background: var(--highlight);
+    font-weight: 500;
+  }
+  .nav-item.active::after {
+    content: '';
+    position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--emerald);
+    box-shadow: 0 0 6px var(--emerald);
+  }
+
+  /* EDIT BUTTON */
+  .edit-wrap {
+    margin-top: auto;
+    padding: 14px 14px 0;
+  }
+  #editBtn {
+    width: 100%;
+    padding: 11px 12px;
+    background: transparent;
+    border: 1.5px solid var(--emerald);
+    color: var(--emerald);
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all .2s;
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+  }
+  #editBtn:hover, #editBtn.on {
+    background: var(--emerald);
+    color: #000;
+    box-shadow: 0 0 20px var(--glow);
+  }
+
+  /* ── MAIN ── */
+  #mainScroll {
+    flex: 1;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+  }
+  #mainScroll::-webkit-scrollbar { width: 4px; }
+  #mainScroll::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 2px; }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 64px 56px 44px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(46,204,143,0.04) 0%, transparent 50%);
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--emerald);
+    margin-bottom: 14px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 28px; height: 1px;
+    background: var(--emerald);
+    opacity: .6;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(44px, 6vw, 76px);
+    font-weight: 700;
+    line-height: .95;
+    color: var(--white);
+    margin-bottom: 6px;
+    letter-spacing: -.01em;
+  }
+  .hero-title span { color: var(--emerald); }
+  .hero-subtitle {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    margin-top: 14px;
+  }
+  .hero-pills {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-top: 24px;
+  }
+  .pill {
+    font-size: 11px;
+    letter-spacing: .1em;
+    padding: 5px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border-strong);
+    color: var(--soft);
+    background: var(--highlight);
+    text-transform: uppercase;
+  }
+  .hero-bg-text {
+    position: absolute;
+    right: -10px; top: 0;
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(80px, 12vw, 160px);
+    font-weight: 800;
+    color: rgba(46,204,143,0.035);
+    letter-spacing: .08em;
+    pointer-events: none;
+    user-select: none;
+    white-space: nowrap;
+    line-height: 1;
+  }
+
+  /* ── SECTION ── */
+  .menu-section {
+    padding: 52px 56px 40px;
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .55s ease, transform .55s ease;
+  }
+  .menu-section.visible { opacity: 1; transform: none; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .sec-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 8px rgba(46,204,143,0.3));
+  }
+  .sec-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .sec-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border-strong) 0%, transparent 100%);
+  }
+  .sec-count {
+    font-size: 10px;
+    letter-spacing: .2em;
+    color: var(--emerald);
+    background: var(--highlight);
+    border: 1px solid var(--border-strong);
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    text-transform: uppercase;
+  }
+
+  /* ── GRID ── */
+  .items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 10px;
+  }
+
+  .menu-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 8px;
+    transition: all .2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .menu-item::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--emerald);
+    opacity: 0;
+    transition: opacity .2s;
+    border-radius: 0 2px 2px 0;
+  }
+  .menu-item:hover {
+    background: var(--card-hover);
+    border-color: var(--border-strong);
+    transform: translateX(3px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+  .menu-item:hover::before { opacity: 1; }
+
+  .item-name {
+    font-size: 13.5px;
+    color: var(--white);
+    font-weight: 400;
+    line-height: 1.4;
+    flex: 1;
+    outline: none;
+    border-radius: 3px;
+    transition: background .15s;
+  }
+  .item-price-wrap {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+  .rupee {
+    font-size: 12px;
+    color: var(--emerald);
+    font-weight: 500;
+    margin-top: 1px;
+  }
+  .item-price {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gold);
+    outline: none;
+    border-radius: 3px;
+    transition: background .15s;
+    min-width: 18px;
+    text-align: right;
+  }
+
+  /* EDIT MODE */
+  body.edit-mode .item-name,
+  body.edit-mode .item-price {
+    background: rgba(245,200,66,0.08);
+    border-bottom: 1px dashed rgba(245,200,66,0.4);
+    padding: 1px 4px;
+    cursor: text;
+  }
+  body.edit-mode .menu-item {
+    border-color: rgba(245,200,66,0.15);
+    box-shadow: 0 0 0 1px rgba(245,200,66,0.08) inset;
+  }
+  body.edit-mode .menu-item:focus-within {
+    border-color: rgba(245,200,66,0.5);
+    box-shadow: 0 0 12px var(--edit-glow);
+  }
+  body.edit-mode .sec-title {
+    background: rgba(245,200,66,0.06);
+    border-bottom: 1px dashed rgba(245,200,66,0.3);
+    padding: 2px 6px;
+    cursor: text;
+    border-radius: 3px;
+  }
+  .edit-badge {
+    display: none;
+    position: fixed;
+    top: 16px; right: 16px;
+    background: var(--gold);
+    color: #000;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    padding: 6px 14px;
+    border-radius: 20px;
+    z-index: 999;
+    box-shadow: 0 4px 16px rgba(245,200,66,0.35);
+    animation: pulse-badge 2s ease infinite;
+  }
+  @keyframes pulse-badge {
+    0%,100% { box-shadow: 0 4px 16px rgba(245,200,66,0.35); }
+    50% { box-shadow: 0 4px 28px rgba(245,200,66,0.6); }
+  }
+  body.edit-mode .edit-badge { display: block; }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+    margin: 0 56px;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 32px 56px 40px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer span {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: .06em;
+  }
+  footer strong { color: var(--emerald); }
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .25em;
+    color: var(--emerald);
+    text-transform: uppercase;
+    opacity: .6;
+  }
+
+  /* SCROLLBAR MAIN */
+  #mainScroll::-webkit-scrollbar { width: 5px; }
+  #mainScroll::-webkit-scrollbar-track { background: transparent; }
+  #mainScroll::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    .sidenav { display: none; }
+    .hero { padding: 36px 24px 28px; }
+    .menu-section { padding: 36px 24px 28px; }
+    .divider { margin: 0 24px; }
+    footer { padding: 24px; }
+    .items-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="edit-badge">✏ EDIT MODE ON</div>
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <nav class="sidenav">
+    <div class="logo-wrap">
+      <div class="logo-emblem"><span class="logo-letter">B</span></div>
+      <div class="logo-name">Byte Oval</div>
+      <div class="logo-sub">Healthy · Fresh · Wholesome</div>
+      <div class="logo-year">Est. 2026</div>
+    </div>
+
+    <div class="nav-section-label">Menu Categories</div>
+
+    <div class="nav-item" data-target="breakfast" onclick="scrollTo('breakfast')">
+      <span class="ni">🌅</span> Power Breakfast
+    </div>
+    <div class="nav-item" data-target="protein" onclick="scrollTo('protein')">
+      <span class="ni">💪</span> Protein Bowls
+    </div>
+    <div class="nav-item" data-target="indian" onclick="scrollTo('indian')">
+      <span class="ni">🍛</span> Healthy Indian Meals
+    </div>
+    <div class="nav-item" data-target="wraps" onclick="scrollTo('wraps')">
+      <span class="ni">🌯</span> Wraps · Rolls · Burritos
+    </div>
+    <div class="nav-item" data-target="salads" onclick="scrollTo('salads')">
+      <span class="ni">🥗</span> Salads
+    </div>
+    <div class="nav-item" data-target="grilled" onclick="scrollTo('grilled')">
+      <span class="ni">🔥</span> Grilled & High Protein
+    </div>
+    <div class="nav-item" data-target="pasta" onclick="scrollTo('pasta')">
+      <span class="ni">🍝</span> Pasta
+    </div>
+    <div class="nav-item" data-target="desserts" onclick="scrollTo('desserts')">
+      <span class="ni">🍫</span> Healthy Desserts
+    </div>
+
+    <div class="edit-wrap">
+      <button id="editBtn" onclick="toggleEdit()">
+        <span id="editIcon">✏</span>
+        <span id="editLabel">Enable Editing</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main id="mainScroll">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-bg-text">BYTE OVAL</div>
+      <div class="hero-eyebrow">Established 2026</div>
+      <div class="hero-title">Byte<br><span>Oval</span></div>
+      <div class="hero-subtitle">Eat Clean · Live Strong · Feel Good</div>
+      <div class="hero-pills">
+        <span class="pill">🥗 High Protein</span>
+        <span class="pill">🌿 Clean Ingredients</span>
+        <span class="pill">🔥 Freshly Made</span>
+        <span class="pill">💚 Wholesome</span>
+      </div>
+    </div>
+
+    <!-- POWER BREAKFAST -->
+    <section class="menu-section" id="breakfast">
+      <div class="section-header">
+        <span class="sec-icon">🌅</span>
+        <div class="sec-title" contenteditable="false">Power Breakfast</div>
+        <div class="sec-line"></div>
+        <div class="sec-count">9 items</div>
+      </div>
+      <div class="items-grid">
+        <div class="menu-item"><span class="item-name" contenteditable="false">Protein Oats Bowl</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">149</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Peanut Butter Banana Bowl</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">169</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Greek Yogurt Fruit Bowl</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">189</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Avocado Toast with Eggs</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">229</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Millet Upma Power Bowl</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">149</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Scrambled Egg Multigrain Toast</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">179</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Pancake Protein Stack</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">219</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Veg Breakfast Combo</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">249</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Chicken Breakfast Combo</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">299</span></div></div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- SIGNATURE PROTEIN BOWLS -->
+    <section class="menu-section" id="protein">
+      <div class="section-header">
+        <span class="sec-icon">💪</span>
+        <div class="sec-title" contenteditable="false">Signature Protein Bowls</div>
+        <div class="sec-line"></div>
+        <div class="sec-count">10 items</div>
+      </div>
+      <div class="items-grid">
+        <div class="menu-item"><span class="item-name" contenteditable="false">Southwest Chicken Rice Bowl</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">289</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Quinoa Protein Chicken Bowl</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">319</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Paneer Mediterranean Bowl</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">279</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Korean Chicken Bowl</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">309</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Andhra Spice Chicken Bowl</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">299</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Tofu Teriyaki Bowl</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">269</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Baja Fish Brown Rice Bowl</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">389</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Prawns Fusion Protein Bowl</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">429</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Mushroom Barley Bowl</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">249</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Peri Peri Paneer Rice Bowl</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">269</span></div></div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- HEALTHY INDIAN MEALS -->
+    <section class="menu-section" id="indian">
+      <div class="section-header">
+        <span class="sec-icon">🍛</span>
+        <div class="sec-title" contenteditable="false">Healthy Indian Meals</div>
+        <div class="sec-line"></div>
+        <div class="sec-count">7 items</div>
+      </div>
+      <div class="items-grid">
+        <div class="menu-item"><span class="item-name" contenteditable="false">Brown Rice Chicken Curry Meal</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">279</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Andhra Protein Meals</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">299</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Millet Khichdi Bowl</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">189</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Grilled Fish + Veggies</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">399</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Low-Calorie Veg Thali</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">249</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Paneer & Veggie Meal Box</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">269</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Egg Curry Rice Bowl</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">229</span></div></div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- WRAPS ROLLS BURRITOS -->
+    <section class="menu-section" id="wraps">
+      <div class="section-header">
+        <span class="sec-icon">🌯</span>
+        <div class="sec-title" contenteditable="false">Wraps · Rolls · Burritos</div>
+        <div class="sec-line"></div>
+        <div class="sec-count">8 items</div>
+      </div>
+      <div class="items-grid">
+        <div class="menu-item"><span class="item-name" contenteditable="false">Peri Peri Chicken Wrap</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">229</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Paneer Tikka Wrap</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">199</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">BBQ Chicken Roll</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">239</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Mexican Chicken Burrito</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">269</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Veg Hummus Wrap</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">189</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Smoked Paprika Burrito</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">249</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Chicken Caesar Wrap</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">219</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Korean Veg Wrap</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">199</span></div></div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- SALADS -->
+    <section class="menu-section" id="salads">
+      <div class="section-header">
+        <span class="sec-icon">🥗</span>
+        <div class="sec-title" contenteditable="false">Salads</div>
+        <div class="sec-line"></div>
+        <div class="sec-count">7 items</div>
+      </div>
+      <div class="items-grid">
+        <div class="menu-item"><span class="item-name" contenteditable="false">Greek Chicken Salad</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">229</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Quinoa Veg Salad</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">199</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Sprouts & Corn Salad</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">159</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Mediterranean Protein Salad</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">249</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Keto Green Bowl</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">269</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Chicken Caesar Salad</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">259</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Detox Veggie Salad</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">179</span></div></div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- GRILLED & HIGH PROTEIN -->
+    <section class="menu-section" id="grilled">
+      <div class="section-header">
+        <span class="sec-icon">🔥</span>
+        <div class="sec-title" contenteditable="false">Grilled & High Protein</div>
+        <div class="sec-line"></div>
+        <div class="sec-count">7 items</div>
+      </div>
+      <div class="items-grid">
+        <div class="menu-item"><span class="item-name" contenteditable="false">Tangy Smoked Chicken</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">329</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Grilled Pineapple BBQ Chicken</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">349</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Pan-Seared Paneer Steak</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">279</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Garlic Herb Fish Fillet</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">399</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Lemon Butter Chicken</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">339</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Garlic Grilled Broccoli</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">199</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Chicken Steak with Brown Rice</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">379</span></div></div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- PASTA -->
+    <section class="menu-section" id="pasta">
+      <div class="section-header">
+        <span class="sec-icon">🍝</span>
+        <div class="sec-title" contenteditable="false">Pasta</div>
+        <div class="sec-line"></div>
+        <div class="sec-count">5 items</div>
+      </div>
+      <div class="items-grid">
+        <div class="menu-item"><span class="item-name" contenteditable="false">Creamy Chicken Pasta</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">269</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Creamy Veg Pasta</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">239</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Mac & Cheese Chicken Bowl</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">289</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Mac & Cheese Mushroom Bowl</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">259</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Healthy Alfredo Pasta</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">279</span></div></div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- HEALTHY DESSERTS -->
+    <section class="menu-section" id="desserts">
+      <div class="section-header">
+        <span class="sec-icon">🍫</span>
+        <div class="sec-title" contenteditable="false">Healthy Desserts</div>
+        <div class="sec-line"></div>
+        <div class="sec-count">5 items</div>
+      </div>
+      <div class="items-grid">
+        <div class="menu-item"><span class="item-name" contenteditable="false">Protein Brownie</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">149</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Greek Yogurt Cheesecake</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">199</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Dates Energy Balls</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">109</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Sugar-Free Ice Cream</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">179</span></div></div>
+        <div class="menu-item"><span class="item-name" contenteditable="false">Peanut Butter Choco Cup</span><div class="item-price-wrap"><span class="rupee">₹</span><span class="item-price" contenteditable="false">149</span></div></div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© <strong>BYTE OVAL</strong> 2026 — All prices inclusive of taxes.</span>
+      <span class="footer-logo">Byte Oval</span>
+      <span>Eat healthy. Live better. Every single day.</span>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+  // ── SCROLL SPY ──────────────────────────────────────────────────
+  const sections = document.querySelectorAll('.menu-section');
+  const navItems = document.querySelectorAll('.nav-item');
+  const main = document.getElementById('mainScroll');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        const id = entry.target.id;
+        navItems.forEach(n => n.classList.toggle('active', n.dataset.target === id));
+      }
+    });
+  }, { root: main, threshold: 0.12, rootMargin: '-80px 0px -80px 0px' });
+
+  sections.forEach(s => observer.observe(s));
+
+  // ── SMOOTH SCROLL ────────────────────────────────────────────────
+  function scrollTo(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // ── EDIT MODE ────────────────────────────────────────────────────
+  let editMode = false;
+
+  function toggleEdit() {
+    editMode = !editMode;
+    const btn = document.getElementById('editBtn');
+    const icon = document.getElementById('editIcon');
+    const label = document.getElementById('editLabel');
+
+    if (editMode) {
+      document.body.classList.add('edit-mode');
+      btn.classList.add('on');
+      icon.textContent = '✔';
+      label.textContent = 'Save & Exit Edit';
+      document.querySelectorAll('[contenteditable]').forEach(el => {
+        el.setAttribute('contenteditable', 'true');
+      });
+    } else {
+      document.body.classList.remove('edit-mode');
+      btn.classList.remove('on');
+      icon.textContent = '✏';
+      label.textContent = 'Enable Editing';
+      document.querySelectorAll('[contenteditable]').forEach(el => {
+        el.setAttribute('contenteditable', 'false');
+      });
+    }
+  }
+
+  // Prevent Enter in contenteditable
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.target.hasAttribute('contenteditable') && e.target.getAttribute('contenteditable') === 'true') {
+      e.preventDefault();
+    }
+  });
+
+  // Trigger initial visible for sections already in view
+  setTimeout(() => {
+    const firstSection = document.querySelector('.menu-section');
+    if (firstSection) firstSection.classList.add('visible');
+  }, 100);
+</script>
+</body>
+</html>
