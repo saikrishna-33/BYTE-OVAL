@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BYTE OVAL | Egg-Based Restaurant App</title>
+  <title>EATNFIT | Egg-Based Restaurant App</title>
   <style>
     :root {
       color-scheme: light;
@@ -567,6 +567,72 @@
       margin-top: 18px;
     }
 
+    .review-box {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(217, 221, 210, 0.82);
+    }
+
+    .review-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .review-label {
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 850;
+    }
+
+    .stars {
+      display: inline-flex;
+      gap: 2px;
+    }
+
+    .star-btn {
+      width: 25px;
+      height: 25px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: transparent;
+      color: #a8aa9d;
+      font-size: 1rem;
+      line-height: 1;
+      transition: transform 0.16s ease, color 0.16s ease, background 0.16s ease;
+    }
+
+    .star-btn:hover,
+    .star-btn.active {
+      color: #b77905;
+      background: #fff0c2;
+      transform: translateY(-1px);
+    }
+
+    .review-input {
+      width: 100%;
+      min-height: 38px;
+      border: 1px solid rgba(217, 221, 210, 0.92);
+      border-radius: var(--radius);
+      padding: 0 10px;
+      outline: 0;
+      background: rgba(255, 253, 246, 0.86);
+      color: var(--ink);
+    }
+
+    .review-summary {
+      min-height: 18px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.35;
+    }
+
     .mini-visual {
       width: 62px;
       height: 42px;
@@ -720,6 +786,17 @@
       gap: 10px;
     }
 
+    .checkout-select {
+      min-height: 42px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0 12px;
+      background: #fffdf6;
+      color: var(--ink);
+      outline: 0;
+      font-weight: 850;
+    }
+
     .checkout textarea {
       min-height: 72px;
       resize: vertical;
@@ -738,6 +815,138 @@
       gap: 8px;
       background: var(--ink);
       color: #fffdf6;
+    }
+
+    .dashboard {
+      display: grid;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .dashboard-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .dashboard-head h3 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .dashboard-count {
+      display: inline-grid;
+      place-items: center;
+      min-width: 26px;
+      height: 26px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: var(--panel);
+      color: var(--leaf-deep);
+      font-size: 0.8rem;
+      font-weight: 950;
+    }
+
+    .dashboard-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .order-card {
+      display: grid;
+      gap: 10px;
+      padding: 12px;
+      border-radius: var(--radius);
+      background: #f8faf4;
+      border: 1px solid #e4e8de;
+    }
+
+    .order-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 12px;
+    }
+
+    .order-card-top strong {
+      display: block;
+      line-height: 1.2;
+    }
+
+    .order-time {
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 0 9px;
+      border-radius: 999px;
+      background: #fff0c2;
+      color: #7d5200;
+      font-size: 0.74rem;
+      font-weight: 950;
+    }
+
+    .status-badge.ready {
+      background: #dcefe1;
+      color: var(--leaf-deep);
+    }
+
+    .status-badge.served {
+      background: #e9ece7;
+      color: #565d55;
+    }
+
+    .order-lines {
+      display: grid;
+      gap: 5px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      color: #4f5a4d;
+      font-size: 0.84rem;
+    }
+
+    .order-lines li {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .order-total {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      font-weight: 950;
+    }
+
+    .status-actions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .status-btn {
+      min-height: 32px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 900;
+    }
+
+    .status-btn.active {
+      background: var(--ink);
+      color: #fffdf6;
+      border-color: var(--ink);
     }
 
     .toast {
@@ -950,7 +1159,7 @@
 <body>
   <div class="app-shell">
     <header class="topbar">
-      <a class="brand" href="#top" aria-label="BYTE OVAL home">
+      <a class="brand" href="#top" aria-label="EATNFIT home">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24">
             <path d="M12 3.5c4.3 0 7.5 4.2 7.5 9.1 0 4.2-2.5 7.9-7.5 7.9s-7.5-3.7-7.5-7.9C4.5 7.7 7.7 3.5 12 3.5Z"></path>
@@ -958,7 +1167,7 @@
           </svg>
         </span>
         <span class="brand-name">
-          <strong>BYTE OVAL</strong>
+          <strong>EATNFIT</strong>
           <span>Egg kitchen and protein cafe</span>
         </span>
       </a>
@@ -977,8 +1186,8 @@
     <main id="top">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <div class="eyebrow">Est. 2026 in Mumbai</div>
-          <h1 id="hero-title">BYTE OVAL</h1>
+          <div class="eyebrow">Established 2026</div>
+          <h1 id="hero-title">EATNFIT</h1>
           <p>Egg-first comfort food, clean bowls, wraps, salads, desserts, and high-protein plates made for breakfast people who refuse to stop at breakfast.</p>
           <div class="hero-actions">
             <a class="primary-btn" href="#menu">
@@ -991,7 +1200,7 @@
             </a>
           </div>
         </div>
-        <div class="hero-visual" aria-label="Illustration of BYTE OVAL egg bowl">
+        <div class="hero-visual" aria-label="Illustration of EATNFIT egg bowl">
           <div class="hero-plate">
             <canvas id="plateCanvas" width="900" height="900"></canvas>
           </div>
@@ -1005,7 +1214,7 @@
       <section class="section" id="specials">
         <div class="section-heading">
           <h2>Built Around The Oval</h2>
-          <p>BYTE OVAL keeps eggs at the center, then layers in smart carbs, grilled proteins, greens, sauces, and desserts for every appetite.</p>
+          <p>EATNFIT keeps eggs at the center, then layers in smart carbs, grilled proteins, greens, sauces, and desserts for every appetite.</p>
         </div>
         <div class="feature-grid">
           <article class="feature">
@@ -1087,19 +1296,36 @@
             <div class="bill-row total"><span>Total</span><strong data-total>&#8377;0</strong></div>
           </div>
           <div class="checkout">
+            <select class="checkout-select" id="tableSelect" aria-label="Select table">
+              <option value="Table 1">Table 1</option>
+              <option value="Table 2">Table 2</option>
+              <option value="Table 3">Table 3</option>
+              <option value="Table 4">Table 4</option>
+              <option value="Table 5">Table 5</option>
+              <option value="Takeaway">Takeaway</option>
+            </select>
             <textarea id="orderNotes" placeholder="Add spice level, no onion, extra egg..."></textarea>
             <button class="ghost-btn" type="button" data-checkout>
               <svg class="control-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
               Place order
             </button>
           </div>
+          <section class="dashboard" aria-label="Live table-wise order dashboard">
+            <div class="dashboard-head">
+              <h3>Live Table Dashboard</h3>
+              <span class="dashboard-count" data-order-count>0</span>
+            </div>
+            <div class="dashboard-list" data-order-dashboard>
+              <div class="cart-empty">Placed orders will appear here by table.</div>
+            </div>
+          </section>
         </aside>
       </section>
 
       <section class="section visit-band" id="visit">
         <div class="visit-copy">
           <h2>Pull Up For Breakfast, Stay For Protein.</h2>
-          <p>BYTE OVAL is set up for morning regulars, lunch rushes, post-workout dinners, and late dessert cravings. Mumbai, est. 2026.</p>
+          <p>EATNFIT is set up for morning regulars, lunch rushes, post-workout dinners, and late dessert cravings. Established 2026.</p>
         </div>
         <form class="visit-form" data-reservation>
           <div class="field">
@@ -1133,7 +1359,7 @@
     </main>
 
     <footer>
-      <span><strong>BYTE OVAL</strong> | Egg kitchen and protein cafe</span>
+      <span><strong>EATNFIT</strong> | Egg kitchen and protein cafe</span>
       <span>Fresh | Nourishing | Crafted with intent</span>
     </footer>
   </div>
@@ -1234,7 +1460,9 @@
       lane: "all",
       sort: "featured",
       query: "",
-      cart: new Map()
+      cart: new Map(),
+      reviews: new Map(),
+      orders: []
     };
 
     const grid = document.querySelector("[data-menu-grid]");
@@ -1246,6 +1474,8 @@
     const subtotalEl = document.querySelector("[data-subtotal]");
     const taxEl = document.querySelector("[data-tax]");
     const totalEl = document.querySelector("[data-total]");
+    const orderDashboardEl = document.querySelector("[data-order-dashboard]");
+    const orderCountEl = document.querySelector("[data-order-count]");
     const toastEl = document.querySelector("[data-toast]");
 
     const descriptions = {
@@ -1253,7 +1483,7 @@
       "Healthy Indian Meals": "Comforting Indian plates with lighter grains and balanced portions.",
       "Wraps, Rolls, Burritos": "Handheld meals packed with sauces, crunch, and protein.",
       "Salads": "Fresh greens, grains, and dressings built for a lighter bite.",
-      "Pasta": "Creamy bowls with a BYTE OVAL healthy twist.",
+      "Pasta": "Creamy bowls with an EATNFIT healthy twist.",
       "Healthy Desserts": "Sweet endings with protein, yogurt, dates, and lower-sugar choices.",
       "Signature Protein Bowls": "Loaded bowls for big hunger and workout days.",
       "Grilled & High Protein": "Grilled mains with bold seasoning and clean sides.",
@@ -1264,9 +1494,41 @@
     };
 
     const formatMoney = (value) => `&#8377;${value.toLocaleString("en-IN")}`;
+    const escapeHtml = (value) => String(value)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#039;");
 
     function isEggItem(item) {
       return item.egg || /egg|scrambled/i.test(item.name);
+    }
+
+    function getReview(id) {
+      return state.reviews.get(id) || { rating: 0, comment: "" };
+    }
+
+    function reviewSummary(review) {
+      const ratingText = review.rating ? `${review.rating}/5` : "No rating yet";
+      return review.comment ? `${ratingText} - ${review.comment}` : ratingText;
+    }
+
+    function renderReview(item) {
+      const review = getReview(item.id);
+      const stars = [1, 2, 3, 4, 5].map(value => `
+        <button class="star-btn ${value <= review.rating ? "active" : ""}" type="button" data-rate="${value}" data-review-id="${item.id}" aria-label="Rate ${item.name} ${value} star${value === 1 ? "" : "s"}">★</button>
+      `).join("");
+      return `
+        <div class="review-box">
+          <div class="review-row">
+            <span class="review-label">Dish rating</span>
+            <div class="stars" aria-label="1 to 5 star rating">${stars}</div>
+          </div>
+          <input class="review-input" type="text" maxlength="80" value="${escapeHtml(review.comment)}" placeholder="Short review or comment" data-review-input="${item.id}">
+          <div class="review-summary" data-review-summary="${item.id}">${escapeHtml(reviewSummary(review))}</div>
+        </div>
+      `;
     }
 
     function drawPlate() {
@@ -1386,14 +1648,14 @@
         const badgeClass = egg ? "egg" : item.lane === "Protein" ? "hot" : "";
         const badge = egg ? "Egg special" : item.lane;
         return `
-          <article class="menu-card">
+          <article class="menu-card" data-dish-card="${item.id}">
             <div class="card-top">
               <span class="badge ${badgeClass}">${badge}</span>
               <span class="price">${formatMoney(item.price)}</span>
             </div>
             <div class="card-body">
               <h3>${item.name}</h3>
-              <p>${descriptions[item.category] || "Fresh BYTE OVAL plate from your shared restaurant menu."}</p>
+              <p>${descriptions[item.category] || "Fresh EATNFIT plate from your shared restaurant menu."}</p>
               <div class="meta-row">
                 <span class="meta">${item.category}</span>
                 <span class="meta">${item.lane}</span>
@@ -1406,18 +1668,23 @@
                 ${inCart ? "Added" : "Add"}
               </button>
             </div>
+            ${renderReview(item)}
           </article>
         `;
       }).join("");
       renderCart();
     }
 
-    function renderCart() {
-      const entries = Array.from(state.cart.values());
+    function cartTotals(entries = Array.from(state.cart.values())) {
       const itemCount = entries.reduce((sum, item) => sum + item.qty, 0);
       const subtotal = entries.reduce((sum, item) => sum + item.price * item.qty, 0);
       const tax = Math.round(subtotal * 0.05);
-      const total = subtotal + tax;
+      return { itemCount, subtotal, tax, total: subtotal + tax };
+    }
+
+    function renderCart() {
+      const entries = Array.from(state.cart.values());
+      const { itemCount, subtotal, tax, total } = cartTotals(entries);
 
       cartCountEl.textContent = itemCount;
       subtotalEl.innerHTML = formatMoney(subtotal);
@@ -1442,6 +1709,90 @@
           </div>
         </div>
       `).join("");
+    }
+
+    function formatTime(date) {
+      return new Intl.DateTimeFormat("en-IN", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        day: "2-digit",
+        month: "short"
+      }).format(date);
+    }
+
+    function statusClass(status) {
+      return status.toLowerCase();
+    }
+
+    function renderOrders() {
+      orderCountEl.textContent = state.orders.length;
+      if (!state.orders.length) {
+        orderDashboardEl.innerHTML = `<div class="cart-empty">Placed orders will appear here by table.</div>`;
+        return;
+      }
+
+      orderDashboardEl.innerHTML = state.orders.map(order => `
+        <article class="order-card">
+          <div class="order-card-top">
+            <div>
+              <strong>${escapeHtml(order.table)} | Order #${order.id}</strong>
+              <span class="order-time">${escapeHtml(order.timeLabel)}</span>
+            </div>
+            <span class="status-badge ${statusClass(order.status)}">${order.status}</span>
+          </div>
+          <ul class="order-lines">
+            ${order.items.map(item => `
+              <li><span>${escapeHtml(item.name)} x ${item.qty}</span><strong>${formatMoney(item.price * item.qty)}</strong></li>
+            `).join("")}
+          </ul>
+          ${order.notes ? `<div class="order-time">Note: ${escapeHtml(order.notes)}</div>` : ""}
+          <div class="order-total"><span>Total bill</span><strong>${formatMoney(order.total)}</strong></div>
+          <div class="status-actions" aria-label="Update order status">
+            ${["Preparing", "Ready", "Served"].map(status => `
+              <button class="status-btn ${order.status === status ? "active" : ""}" type="button" data-order-status="${status}" data-order-id="${order.id}">${status}</button>
+            `).join("")}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function placeOrder() {
+      if (!state.cart.size) {
+        showToast("Add at least one dish before checkout");
+        return;
+      }
+
+      const entries = Array.from(state.cart.values()).map(item => ({ ...item }));
+      const { subtotal, tax, total } = cartTotals(entries);
+      const now = new Date();
+      const order = {
+        id: String(state.orders.length + 1).padStart(3, "0"),
+        table: document.getElementById("tableSelect").value,
+        notes: document.getElementById("orderNotes").value.trim(),
+        items: entries,
+        subtotal,
+        tax,
+        total,
+        timestamp: now.toISOString(),
+        timeLabel: formatTime(now),
+        status: "Preparing"
+      };
+
+      state.orders.unshift(order);
+      state.cart.clear();
+      document.getElementById("orderNotes").value = "";
+      renderMenu();
+      renderOrders();
+      showToast(`${order.table} order #${order.id} is Preparing`);
+    }
+
+    function updateOrderStatus(id, status) {
+      const order = state.orders.find(item => item.id === id);
+      if (!order) return;
+      order.status = status;
+      renderOrders();
+      showToast(`Order #${id} marked ${status}`);
     }
 
     function showToast(message) {
@@ -1477,8 +1828,30 @@
     });
 
     grid.addEventListener("click", event => {
-      const button = event.target.closest("[data-add]");
-      if (button) addItem(button.dataset.add);
+      const addButton = event.target.closest("[data-add]");
+      if (addButton) {
+        addItem(addButton.dataset.add);
+        return;
+      }
+
+      const ratingButton = event.target.closest("[data-rate]");
+      if (ratingButton) {
+        const id = ratingButton.dataset.reviewId;
+        const current = getReview(id);
+        state.reviews.set(id, { ...current, rating: Number(ratingButton.dataset.rate) });
+        renderMenu();
+      }
+    });
+
+    grid.addEventListener("input", event => {
+      const input = event.target.closest("[data-review-input]");
+      if (!input) return;
+      const id = input.dataset.reviewInput;
+      const current = getReview(id);
+      const review = { ...current, comment: input.value.trim() };
+      state.reviews.set(id, review);
+      const summary = document.querySelector(`[data-review-summary="${CSS.escape(id)}"]`);
+      if (summary) summary.textContent = reviewSummary(review);
     });
 
     cartItemsEl.addEventListener("click", event => {
@@ -1486,6 +1859,11 @@
       const dec = event.target.closest("[data-dec]");
       if (inc) updateQty(inc.dataset.inc, 1);
       if (dec) updateQty(dec.dataset.dec, -1);
+    });
+
+    orderDashboardEl.addEventListener("click", event => {
+      const button = event.target.closest("[data-order-status]");
+      if (button) updateOrderStatus(button.dataset.orderId, button.dataset.orderStatus);
     });
 
     document.getElementById("searchInput").addEventListener("input", event => {
@@ -1508,12 +1886,7 @@
     });
 
     document.querySelector("[data-checkout]").addEventListener("click", () => {
-      if (!state.cart.size) {
-        showToast("Add at least one dish before checkout");
-        return;
-      }
-      const count = Array.from(state.cart.values()).reduce((sum, item) => sum + item.qty, 0);
-      showToast(`Order request ready with ${count} item${count === 1 ? "" : "s"}`);
+      placeOrder();
     });
 
     document.querySelector("[data-reservation]").addEventListener("submit", event => {
@@ -1527,6 +1900,7 @@
     drawPlate();
     buildCategories();
     renderMenu();
+    renderOrders();
   </script>
 </body>
 </html>
